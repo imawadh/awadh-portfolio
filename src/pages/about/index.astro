@@ -24,11 +24,11 @@ const practice = stats.filter((s) => /commits|DSA/.test(s.label));
   <section class="wrap section story-sec" aria-label="Story">
     <div class="story">
       <div class="story-copy">
-        {about.long.map((p, i) => <p class={i === 0 ? 'story-lead' : ''} data-reveal style={`--i: ${i}`}>{p}</p>)}
-        <p data-reveal>{about.ai}</p>
-        <p data-reveal>{about.study}</p>
+        {about.long.map((p, i) => <p class={i === 0 ? 'story-lead' : ''}>{p}</p>)}
+        <p>{about.ai}</p>
+        <p>{about.study}</p>
       </div>
-      <aside class="story-side" data-reveal>
+      <aside class="story-side">
         {
           profile.headshot && (
             <img

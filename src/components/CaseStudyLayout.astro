@@ -71,15 +71,15 @@ const showTodos = import.meta.env.DEV && (p.todo?.length ?? 0) > 0;
       <nav aria-label="Breadcrumb" class="meta crumbs">
         <a href="/work">Work</a> <span aria-hidden="true">/</span> <span aria-current="page">{title}</span>
       </nav>
-      <div class="cs-badges" data-reveal>
+      <div class="cs-badges">
         <Badge tone="accent">{categoryLabel[p.category]}</Badge>
         {p.country && <Badge>{p.country}</Badge>}
         {p.privateCode && <Badge>Private code</Badge>}
       </div>
-      <h1 data-reveal style="--i: 1">{title}</h1>
-      <p class="lede cs-outcome" data-reveal style="--i: 2">{p.outcome}</p>
+      <h1>{title}</h1>
+      <p class="lede cs-outcome">{p.outcome}</p>
 
-      <dl class="cs-facts" data-reveal style="--i: 3">
+      <dl class="cs-facts">
         {
           facts.map((f) => (
             <div>
@@ -91,7 +91,7 @@ const showTodos = import.meta.env.DEV && (p.todo?.length ?? 0) > 0;
       </dl>
       {
         links.length > 0 && (
-          <div class="cs-links" data-reveal style="--i: 4">
+          <div class="cs-links">
             {links.map((l, n) => (
               <Button href={l.url} variant={n === 0 ? 'primary' : 'secondary'} size="sm" target="_blank" rel="noopener noreferrer">
                 {l.label} ↗
@@ -102,7 +102,7 @@ const showTodos = import.meta.env.DEV && (p.todo?.length ?? 0) > 0;
       }
     </header>
 
-    <div class="wrap cs-gallery" data-reveal>
+    <div class="wrap cs-gallery">
       {
         desktop.length > 0 ? (
           <div class="gallery" tabindex="0" aria-label={`${title} screenshots, scroll sideways`}>

@@ -17,20 +17,20 @@ const spec = [
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow" data-reveal>
+      <p class="eyebrow">
         <span class="dot-live" aria-hidden="true"></span>
         {hero.eyebrow}
       </p>
-      <h1 id="hero-title" data-reveal style="--i: 1">{hero.h1}</h1>
-      <p class="lede hero-sub" data-reveal style="--i: 2">{hero.sub}</p>
-      <div class="hero-actions" data-reveal style="--i: 3">
+      <h1 id="hero-title">{hero.h1}</h1>
+      <p class="lede hero-sub">{hero.sub}</p>
+      <div class="hero-actions">
         <Button href={hero.primaryCta.href} data-track="hire_me_click">{hero.primaryCta.label} →</Button>
         <Button href={hero.secondaryCta.href} variant="secondary" data-track="hire_me_click">{hero.secondaryCta.label}</Button>
         <a href={hero.tertiaryLink.href} class="link resume-link" data-track="resume_download">{hero.tertiaryLink.label}</a>
       </div>
     </div>
 
-    <aside class="spec card" aria-label="At a glance" data-reveal style="--i: 4">
+    <aside class="spec card" aria-label="At a glance">
       <p class="meta spec-title">{profile.name}</p>
       <dl>
         {

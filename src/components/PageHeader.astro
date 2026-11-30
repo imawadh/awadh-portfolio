@@ -8,9 +8,9 @@ const { eyebrow, title, lede } = Astro.props;
 ---
 
 <section class="wrap page-head">
-  <span class="meta" data-reveal>{eyebrow}</span>
-  <h1 data-reveal style="--i: 1">{title}</h1>
-  {lede && <p class="lede" data-reveal style="--i: 2">{lede}</p>}
+  <span class="meta">{eyebrow}</span>
+  <h1>{title}</h1>
+  {lede && <p class="lede">{lede}</p>}
   <slot />
 </section>
 

@@ -15,9 +15,9 @@ const count = (c: ProjectCategory) => projects.filter((p) => p.category === c).l
   breadcrumbs={[{ name: 'Work', path: '/work' }]}
 >
   <section class="wrap page-head">
-    <span class="meta" data-reveal>Work</span>
-    <h1 data-reveal style="--i: 1">Production apps, shipped for real clients.</h1>
-    <p class="lede" data-reveal style="--i: 2">
+    <span class="meta">Work</span>
+    <h1>Production apps, shipped for real clients.</h1>
+    <p class="lede">
       {projects.length} projects: client work, freelance builds and personal products. Each case study covers the problem,
       what I built, the results and the stack.
     </p>
@@ -42,7 +42,7 @@ const count = (c: ProjectCategory) => projects.filter((p) => p.category === c).l
       {
         projects.map((p, i) => (
           <li data-category={p.category} data-reveal style={`--i: ${i % 3}`}>
-            <ProjectCard project={p} eager={i < 2} />
+            <ProjectCard project={p} eager={i < 2} headingLevel="h2" />
           </li>
         ))
       }
