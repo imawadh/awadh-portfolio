@@ -1,0 +1,11 @@
+---
+heading: How it works
+---
+
+## Architecture
+
+A decoupled full-stack app in one language. The front end is Next.js and TypeScript styled with Tailwind CSS; the back end is a NestJS REST API, also in TypeScript, with PostgreSQL accessed through Prisma ORM.
+
+## Enquiry flow
+
+Incoming enquiries are validated with class-validator, saved through Prisma and delivered to the institute by email with Nodemailer. The API is hardened with Helmet and covered by Jest tests.

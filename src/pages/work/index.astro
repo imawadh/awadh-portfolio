@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CTASection from '../../components/CTASection.astro';
+import { projects, categoryLabel, type ProjectCategory } from '../../data/projects';
+
+const categories = Object.keys(categoryLabel) as ProjectCategory[];
+const count = (c: ProjectCategory) => projects.filter((p) => p.category === c).length;
+---
+
+<BaseLayout
+  title="Work"
+  description="Case studies from Awadh Kishor Singh: Next.js migrations, booking and CRM systems, and full-stack apps for clients in India, Japan and Singapore, plus personal builds."
+  ogImage="/og/work.png"
+  breadcrumbs={[{ name: 'Work', path: '/work' }]}
+>
+  <section class="wrap page-head">
+    <span class="meta" data-reveal>Work</span>
+    <h1 data-reveal style="--i: 1">Production apps, shipped for real clients.</h1>
+    <p class="lede" data-reveal style="--i: 2">
+      {projects.length} projects: client work, freelance builds and personal products. Each case study covers the problem,
+      what I built, the results and the stack.
+    </p>
+  </section>
+
+  <section class="wrap section work-sec" aria-label="All projects">
+    <div class="filters" role="group" aria-label="Filter projects" data-filters>
+      <button type="button" class="filter" aria-pressed="true" data-filter="all">
+        All <span class="meta">{projects.length}</span>
+      </button>
+      {
+        categories.map((c) => (
+          <button type="button" class="filter" aria-pressed="false" data-filter={c}>
+            {categoryLabel[c]} <span class="meta">{count(c)}</span>
+          </button>
+        ))
+      }
+    </div>
+    <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+    <ul class="work-grid" role="list">
+      {
+        projects.map((p, i) => (
+          <li data-category={p.category} data-reveal style={`--i: ${i % 3}`}>
+            <ProjectCard project={p} eager={i < 2} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <CTASection />
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-top: 56px;
+  }
+  @media (min-width: 768px) {
+    .page-head {
+      padding-top: 88px;
+    }
+  }
+  .page-head h1 {
+    margin-top: 16px;
+    max-width: 16ch;
+  }
+  .page-head .lede {
+    margin-top: 20px;
+  }
+  .work-sec {
+    padding-top: 48px;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      border-color 200ms var(--ease),
+      color 200ms var(--ease),
+      background-color 200ms var(--ease);
+  }
+  .filter .meta {
+    font-size: 0.6875rem;
+  }
+  .filter:hover {
+    color: var(--text);
+    border-color: var(--accent-soft);
+  }
+  .filter[aria-pressed='true'] {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+  }
+  .filter[aria-pressed='true'] .meta {
+    color: inherit;
+  }
+  .work-grid {
+    display: grid;
+    gap: 20px;
+  }
+  .work-grid > li {
+    display: flex;
+  }
+  .work-grid > li > :global(*) {
+    width: 100%;
+  }
+  .work-grid > li[hidden] {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .work-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-category]');
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+  const apply = (filter: string) => {
+    let shown = 0;
+    items.forEach((li) => {
+      const show = filter === 'all' || li.dataset.category === filter;
+      li.hidden = !show;
+      if (show) {
+        shown++;
+        li.classList.add('is-in');
+      }
+    });
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+    if (status) status.textContent = `Showing ${shown} project${shown === 1 ? '' : 's'}`;
+    const url = new URL(location.href);
+    if (filter === 'all') url.searchParams.delete('filter');
+    else url.searchParams.set('filter', filter);
+    history.replaceState(null, '', url);
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter!)));
+  const initial = new URLSearchParams(location.search).get('filter');
+  if (initial && [...buttons].some((b) => b.dataset.filter === initial)) apply(initial);
+</script>

@@ -1,0 +1,17 @@
+---
+import { getEntry, render } from 'astro:content';
+import CaseStudyLayout from '../../components/CaseStudyLayout.astro';
+import { projects, type Project } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props as { project: Project };
+const entry = await getEntry('work', project.slug);
+const Notes = entry ? (await render(entry)).Content : null;
+---
+
+<CaseStudyLayout project={project} hasNotes={Notes !== null} notesHeading={entry?.data.heading}>
+  {Notes && <Notes />}
+</CaseStudyLayout>

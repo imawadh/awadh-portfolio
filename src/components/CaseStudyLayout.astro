@@ -1,0 +1,422 @@
+---
+/**
+ * Shared case study template (REDESIGN.md 2.5):
+ * Client and context → Problem → What I built → Results → Stack → Links.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrowserFrame from './BrowserFrame.astro';
+import Badge from './Badge.astro';
+import Button from './Button.astro';
+import CTASection from './CTASection.astro';
+import { categoryLabel, projects, type Project } from '../data/projects';
+import { shots, SIZE } from '../data/shots';
+import { site } from '../data/profile';
+
+interface Props {
+  project: Project;
+  hasNotes: boolean;
+  notesHeading?: string;
+}
+const { project: p, hasNotes, notesHeading = 'How it works' } = Astro.props;
+
+const title = p.client === 'Personal project' ? p.name : p.client;
+const frames = p.hasShots ? (shots[p.slug] ?? []) : [];
+const desktop = frames.filter((f) => f.kind === 'desktop');
+const phones = frames.filter((f) => f.kind === 'phone');
+const i = projects.findIndex((x) => x.slug === p.slug);
+const next = projects[(i + 1) % projects.length];
+const nextTitle = next.client === 'Personal project' ? next.name : next.client;
+
+const links = [
+  ...(p.links ?? (p.live ? [{ label: 'Live site', url: p.live }] : [])),
+  ...(p.code ? [{ label: 'Source code', url: p.code }] : []),
+];
+
+const facts = [
+  { k: 'Client', v: p.country ? `${p.client} · ${p.country}` : p.client },
+  { k: 'Role', v: p.role },
+  ...(p.period ? [{ k: 'When', v: p.period }] : []),
+  { k: 'Type', v: categoryLabel[p.category] },
+];
+
+const description = `${title} case study: ${p.outcome} Built by Awadh Kishor Singh with ${p.stack.slice(0, 3).join(', ')}.`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: `${title}: ${p.tagline}`,
+  description: p.outcome,
+  url: `${site.url}/work/${p.slug}`,
+  creator: { '@id': `${site.url}/#person` },
+  keywords: p.stack.join(', '),
+  ...(p.live ? { sameAs: p.live } : {}),
+  ...(p.country ? { locationCreated: { '@type': 'Country', name: p.country } } : {}),
+};
+const showTodos = import.meta.env.DEV && (p.todo?.length ?? 0) > 0;
+---
+
+<BaseLayout
+  title={`${title} case study`}
+  description={description}
+  ogImage={`/og/work-${p.slug}.png`}
+  type="article"
+  jsonLd={[schema]}
+  breadcrumbs={[
+    { name: 'Work', path: '/work' },
+    { name: title, path: `/work/${p.slug}` },
+  ]}
+  pageEvent={{ event: 'case_study_view', case_study: p.slug }}
+>
+  <article>
+    <header class="wrap cs-head">
+      <nav aria-label="Breadcrumb" class="meta crumbs">
+        <a href="/work">Work</a> <span aria-hidden="true">/</span> <span aria-current="page">{title}</span>
+      </nav>
+      <div class="cs-badges" data-reveal>
+        <Badge tone="accent">{categoryLabel[p.category]}</Badge>
+        {p.country && <Badge>{p.country}</Badge>}
+        {p.privateCode && <Badge>Private code</Badge>}
+      </div>
+      <h1 data-reveal style="--i: 1">{title}</h1>
+      <p class="lede cs-outcome" data-reveal style="--i: 2">{p.outcome}</p>
+
+      <dl class="cs-facts" data-reveal style="--i: 3">
+        {
+          facts.map((f) => (
+            <div>
+              <dt class="meta">{f.k}</dt>
+              <dd>{f.v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      {
+        links.length > 0 && (
+          <div class="cs-links" data-reveal style="--i: 4">
+            {links.map((l, n) => (
+              <Button href={l.url} variant={n === 0 ? 'primary' : 'secondary'} size="sm" target="_blank" rel="noopener noreferrer">
+                {l.label} ↗
+              </Button>
+            ))}
+          </div>
+        )
+      }
+    </header>
+
+    <div class="wrap cs-gallery" data-reveal>
+      {
+        desktop.length > 0 ? (
+          <div class="gallery" tabindex="0" aria-label={`${title} screenshots, scroll sideways`}>
+            {desktop.map((f, n) => (
+              <figure class="g-desk">
+                <BrowserFrame src={f.src} alt={f.alt} url={n === 0 ? p.live : undefined} eager={n === 0} />
+              </figure>
+            ))}
+            {phones.map((f) => (
+              <figure class="g-phone">
+                <img src={f.src} alt={f.alt} width={SIZE.phone.width} height={SIZE.phone.height} loading="lazy" decoding="async" />
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <BrowserFrame label={`${p.client} · client work, screenshots coming`} lines={p.story.results} url={p.live} />
+        )
+      }
+    </div>
+
+    {
+      showTodos && (
+        <div class="wrap">
+          <div class="todo">
+            TODO (dev only): {p.todo!.join(' ')}
+          </div>
+        </div>
+      )
+    }
+
+    <div class="wrap cs-body">
+      <section class="cs-sec" aria-labelledby="ctx" data-reveal>
+        <h2 id="ctx" class="cs-h">Client and context</h2>
+        <div class="cs-main"><p>{p.story.context}</p></div>
+      </section>
+
+      <section class="cs-sec" aria-labelledby="problem" data-reveal>
+        <h2 id="problem" class="cs-h">Problem</h2>
+        <div class="cs-main"><p>{p.story.problem}</p></div>
+      </section>
+
+      <section class="cs-sec" aria-labelledby="built" data-reveal>
+        <h2 id="built" class="cs-h">What I built</h2>
+        <div class="cs-main">
+          <ul class="cs-list" role="list">
+            {p.story.built.map((b) => <li>{b}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="cs-sec" aria-labelledby="results" data-reveal>
+        <h2 id="results" class="cs-h">Results</h2>
+        <div class="cs-main">
+          <ul class="cs-results" role="list">
+            {p.story.results.map((r) => <li class="card">{r}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      {
+        hasNotes && (
+          <section class="cs-sec" aria-labelledby="notes" data-reveal>
+            <h2 id="notes" class="cs-h">
+              {notesHeading}
+            </h2>
+            <div class="cs-main prose-notes">
+              <slot />
+            </div>
+          </section>
+        )
+      }
+
+      <section class="cs-sec" aria-labelledby="stack" data-reveal>
+        <h2 id="stack" class="cs-h">Stack</h2>
+        <div class="cs-main">
+          <ul class="cs-stack" role="list">
+            {p.stack.map((s) => <li class="chip">{s}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="cs-sec" aria-labelledby="links" data-reveal>
+        <h2 id="links" class="cs-h">Links</h2>
+        <div class="cs-main">
+          {
+            links.length > 0 ? (
+              <ul class="cs-linklist" role="list">
+                {links.map((l) => (
+                  <li>
+                    <a class="link" href={l.url} target="_blank" rel="noopener noreferrer">
+                      {l.label} ↗
+                    </a>
+                    <span class="meta">{l.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="muted">Client work. The code is private and public links are still being approved.</p>
+            )
+          }
+        </div>
+      </section>
+
+      <nav class="cs-next" aria-label="Next case study">
+        <a href={`/work/${next.slug}`} class="card card-hover cs-next-card">
+          <span class="meta">Next case study</span>
+          <span class="cs-next-title">{nextTitle} →</span>
+          <span class="muted">{next.outcome}</span>
+        </a>
+      </nav>
+    </div>
+  </article>
+
+  <CTASection title={`Need something like ${title}?`} />
+</BaseLayout>
+
+<style>
+  .cs-head {
+    padding-top: 40px;
+  }
+  @media (min-width: 768px) {
+    .cs-head {
+      padding-top: 64px;
+    }
+  }
+  .crumbs {
+    font-size: 0.75rem;
+  }
+  .crumbs a:hover {
+    color: var(--text);
+  }
+  .cs-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  h1 {
+    margin-top: 18px;
+    max-width: 18ch;
+  }
+  .cs-outcome {
+    margin-top: 18px;
+  }
+  .cs-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  @media (min-width: 1024px) {
+    .cs-facts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .cs-facts dt {
+    font-size: 0.75rem;
+  }
+  .cs-facts dd {
+    margin-top: 6px;
+    font-size: 0.9375rem;
+  }
+  .cs-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .cs-gallery {
+    margin-top: 48px;
+  }
+  .gallery {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .gallery figure {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .g-desk {
+    width: min(860px, 88%);
+  }
+  .g-phone {
+    width: auto;
+  }
+  .g-phone img {
+    height: 100%;
+    max-height: min(560px, 60vw);
+    min-height: 260px;
+    width: auto;
+    aspect-ratio: 390 / 844;
+    object-fit: cover;
+    object-position: top;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .gallery:has(.g-desk) .g-phone img {
+    max-height: none;
+    height: calc(min(860px, 88vw) * 0.66);
+  }
+
+  .todo {
+    margin-top: 24px;
+  }
+
+  .cs-body {
+    display: grid;
+    gap: 56px;
+    margin-top: var(--section);
+  }
+  .cs-sec {
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 1024px) {
+    .cs-sec {
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+  }
+  .cs-h {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+  }
+  .cs-main {
+    max-width: 68ch;
+  }
+  .cs-list {
+    display: grid;
+    gap: 12px;
+  }
+  .cs-list li {
+    position: relative;
+    padding-left: 22px;
+  }
+  .cs-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+  .cs-results {
+    display: grid;
+    gap: 10px;
+  }
+  .cs-results li {
+    padding: 16px 20px;
+    border-left: 3px solid var(--accent-2);
+  }
+  .cs-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cs-linklist {
+    display: grid;
+    gap: 10px;
+  }
+  .cs-linklist li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+  }
+  .cs-linklist .meta {
+    font-size: 0.75rem;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .prose-notes :global(h2) {
+    margin-top: 28px;
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+  .prose-notes :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .prose-notes :global(p) {
+    margin-top: 10px;
+    color: var(--muted);
+  }
+  .prose-notes :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  .cs-next {
+    margin-top: 8px;
+  }
+  .cs-next-card {
+    display: grid;
+    gap: 8px;
+    padding: 28px;
+  }
+  .cs-next-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.1;
+  }
+</style>

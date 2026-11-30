@@ -1,0 +1,15 @@
+---
+heading: How it works
+---
+
+## Architecture
+
+Three independent Next.js frontends (Patient, Doctor and Admin) sit on one shared Express REST API, with MongoDB as the database. Each frontend deploys separately on Vercel; the API runs on Render. Requests between the portals and the API use explicit CORS configuration and environment-scoped settings.
+
+## Role-based access control
+
+RBAC is enforced at the API layer, not just hidden in the UI. Authentication runs on JWT, and every request is scoped to its role: a patient can never reach an admin endpoint, and a doctor can only issue prescriptions for their own appointments.
+
+## Data modelling
+
+Patients, doctors, prescriptions and appointments are modelled in MongoDB through Mongoose schemas. Each collection has a clear, validated shape, and the relationships between them (a prescription belongs to a doctor, an appointment to a patient) are linked by reference, so the data stays consistent across every portal.

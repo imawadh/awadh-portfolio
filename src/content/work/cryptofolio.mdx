@@ -1,0 +1,15 @@
+---
+heading: How it works
+---
+
+## Architecture
+
+A monorepo with separate `client/` and `server/` directories. The client is a Next.js 14 App Router frontend on Vercel; the server is an Express REST API on Render with an MVC structure (models → routes → controllers) and MongoDB through Mongoose. CoinGecko prices and TradingView charts load straight into the browser to keep the backend lean.
+
+## The demo trading engine
+
+Instead of storing a balance that can drift out of sync, every buy and sell is an immutable transaction in MongoDB. Current holdings and portfolio value are computed by replaying that history, so the portfolio is always a provable function of what the user actually did.
+
+## Security
+
+The API is treated as a public surface: JWT authentication with bcrypt-hashed passwords, Helmet security headers and express-rate-limit (20 requests a minute) on the endpoints.
