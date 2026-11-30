@@ -1,20 +1,24 @@
 ---
-import { shippedFor } from '../data/profile';
+import { proofGroups } from '../data/profile';
 ---
 
-<section class="proof" aria-label="Companies I have shipped for">
+<section class="proof" aria-label="Companies I have interned for and shipped for">
   <div class="wrap proof-inner" data-reveal>
-    <p class="meta">Shipped for</p>
-    <ul role="list" class="proof-list">
-      {
-        shippedFor.map((c) => (
-          <li>
-            <span class="proof-name">{c.name}</span>
-            {c.country && <span class="meta proof-country">{c.country}</span>}
-          </li>
-        ))
-      }
-    </ul>
+    {
+      proofGroups.map((g) => (
+        <div class="proof-group">
+          <p class="meta">{g.label}</p>
+          <ul role="list" class="proof-list">
+            {g.names.map((c) => (
+              <li>
+                <span class="proof-name">{c.name}</span>
+                {c.country && <span class="meta proof-country">{c.country}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
   </div>
 </section>
 
@@ -25,19 +29,45 @@ import { shippedFor } from '../data/profile';
   }
   .proof-inner {
     display: grid;
-    gap: 16px;
+    gap: 14px;
     padding-block: 16px;
   }
-  @media (min-width: 1024px) {
-    .proof-inner {
-      grid-template-columns: 140px 1fr;
+  .proof-group {
+    display: grid;
+    gap: 8px;
+  }
+  .proof-group + .proof-group {
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  @media (min-width: 768px) {
+    .proof-group {
+      grid-template-columns: 130px 1fr;
       align-items: center;
+      gap: 16px;
+    }
+  }
+  @media (min-width: 1200px) {
+    .proof-inner {
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .proof-group {
+      grid-template-columns: auto auto;
+      gap: 24px;
+    }
+    .proof-group + .proof-group {
+      padding-top: 0;
+      padding-left: 32px;
+      border-top: 0;
+      border-left: 1px dashed var(--border);
     }
   }
   .proof-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 32px;
+    gap: 8px 28px;
   }
   .proof-list li {
     display: inline-flex;

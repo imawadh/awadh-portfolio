@@ -53,14 +53,16 @@ export const hero = {
   tertiaryLink: { label: 'Résumé (PDF)', href: profile.resumeUrl },
 } as const;
 
-/** "Shipped for" strip under the hero. */
-export const shippedFor: { name: string; country?: string }[] = [
-  { name: "Cadabam's Group" },
-  { name: 'IAVerse' },
-  { name: 'Kaika AI', country: 'Japan' },
-  { name: 'EVAA Enterprises', country: 'Singapore' },
-  { name: 'Axiora Learning' },
-  { name: 'SRS Classes' },
+/** Proof strip under the hero: internships first, then freelance clients. */
+export const proofGroups: { label: string; names: { name: string; country?: string }[] }[] = [
+  {
+    label: 'Interned for',
+    names: [{ name: "Cadabam's Group" }, { name: 'IAVerse' }, { name: 'Kaika AI', country: 'Japan' }],
+  },
+  {
+    label: 'Shipped for',
+    names: [{ name: 'EVAA Enterprises', country: 'Singapore' }, { name: 'Axiora Learning' }, { name: 'SRS Classes' }],
+  },
 ];
 
 /** Only these stats. Every one is verifiable (REDESIGN.md 2.3). */
