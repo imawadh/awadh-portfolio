@@ -10,7 +10,7 @@
  * "4.9/5 rating" claims are NOT confirmed, so they are left out.
  */
 
-export type ProjectCategory = 'client' | 'freelance' | 'personal';
+export type ProjectCategory = 'internship' | 'client' | 'freelance' | 'personal';
 
 export interface ProjectLink {
   label: string;
@@ -44,7 +44,7 @@ export interface Project {
   homeFeatured: boolean;
   /** Screenshots exist in public/work/<slug>/ (see shots.ts). */
   hasShots: boolean;
-  /** No public code because it is client work. */
+  /** No public code because it was built for a company (internship or client work). */
   privateCode?: boolean;
   story: CaseStudy;
   /** Things Awadh still needs to supply. Rendered as visible TODOs in dev only. */
@@ -70,8 +70,8 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'cadabams-group',
-    category: 'client',
-    type: 'client',
+    category: 'internship',
+    type: 'internship',
     index: '01',
     name: "Cadabam's Group: healthcare web platform",
     client: "Cadabam's Group",
@@ -385,6 +385,7 @@ export const freelanceProjects = legacyProjects.filter((p) => p.type === 'freela
 export const featuredProjects = legacyProjects.filter((p) => p.featured);
 
 export const categoryLabel: Record<ProjectCategory, string> = {
+  internship: 'Internship',
   client: 'Client work',
   freelance: 'Freelance',
   personal: 'Personal',

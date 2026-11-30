@@ -118,7 +118,7 @@ const showTodos = import.meta.env.DEV && (p.todo?.length ?? 0) > 0;
             ))}
           </div>
         ) : (
-          <BrowserFrame label={`${p.client} · client work, screenshots coming`} lines={p.story.results} url={p.live} />
+          <BrowserFrame label={`${p.client} · ${categoryLabel[p.category].toLowerCase()}, screenshots coming`} lines={p.story.results} url={p.live} />
         )
       }
     </div>
@@ -200,7 +200,7 @@ const showTodos = import.meta.env.DEV && (p.todo?.length ?? 0) > 0;
                 ))}
               </ul>
             ) : (
-              <p class="muted">Client work. The code is private and public links are still being approved.</p>
+              <p class="muted">{categoryLabel[p.category]}. The code is private and public links are still being approved.</p>
             )
           }
         </div>
