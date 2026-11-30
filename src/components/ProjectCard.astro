@@ -51,14 +51,14 @@ const href = `/work/${p.slug}`;
     overflow: hidden;
   }
   .pcard-media {
-    padding: 16px 16px 0;
+    padding: 12px 12px 0;
   }
   .pcard-body {
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 12px;
-    padding: 20px 24px 24px;
+    gap: 10px;
+    padding: 16px 20px 20px;
   }
   .pcard-meta {
     display: flex;
@@ -67,7 +67,7 @@ const href = `/work/${p.slug}`;
   }
   .pcard-title {
     font-family: var(--font-serif);
-    font-size: 1.75rem;
+    font-size: 1.5rem;
     font-weight: 400;
     line-height: 1.1;
     letter-spacing: -0.01em;
@@ -115,7 +115,7 @@ const href = `/work/${p.slug}`;
     }
     .pcard-wide .pcard-media {
       flex: 1.35;
-      padding: 16px 16px 16px 0;
+      padding: 12px 12px 12px 0;
       display: flex;
       align-items: center;
     }
@@ -124,11 +124,15 @@ const href = `/work/${p.slug}`;
     }
     .pcard-wide .pcard-body {
       flex: 1;
-      padding: 32px;
-      justify-content: flex-end;
+      padding: 24px;
+      justify-content: center;
     }
     .pcard-wide .pcard-title {
-      font-size: 2.25rem;
+      font-size: 2rem;
+    }
+    /* No screenshot yet: a shorter placeholder keeps the flagship card compact. */
+    .pcard-wide :global(.frame-empty) {
+      aspect-ratio: 16 / 7;
     }
   }
 </style>
