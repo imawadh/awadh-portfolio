@@ -1,175 +1,116 @@
 ---
-import { socials } from '../utils/socials';
+import { profile, socials } from '../data/profile';
 
-const navItems = [
-  { label: 'About', href: '/about' },
+const year = new Date().getFullYear();
+const pages = [
+  { label: 'Work', href: '/work' },
+  { label: 'Services', href: '/services' },
   { label: 'Experience', href: '/experience' },
-  { label: 'Work', href: '/projects' },
-  { label: 'Skills', href: '/skills' },
-  { label: 'Credentials', href: '/certifications' },
+  { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ];
-
-const email = 'awadhkishorsingh241@gmail.com';
-const year = new Date().getFullYear();
 ---
 
-<footer class="foot" aria-label="Site footer">
-  <div class="wrap">
-    <div class="foot-top" data-rise>
-      <a href={`mailto:${email}`} class="foot-email">{email}</a>
-      <a href="/contact" class="btn btn-primary">Say hello</a>
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-id">
+      <p class="footer-name">{profile.name}</p>
+      <p class="muted footer-pos">{profile.positioning}</p>
+      <p class="footer-avail">
+        <span class="dot-live" aria-hidden="true"></span>
+        <span>{profile.availability}</span>
+      </p>
     </div>
 
-    <div class="foot-grid grid-12">
-      <p class="foot-statement small">
-        Full Stack AI Developer building production-ready web applications from Bengaluru. Most
-        recently Full Stack Developer Intern at IAVerse, a Data Science undergraduate at IIT Madras,
-        and currently building my first mobile app.
-      </p>
+    <nav aria-label="Footer">
+      <p class="meta">Pages</p>
+      <ul role="list" class="footer-list">
+        {pages.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+        <li><a href={profile.resumeUrl} data-track="resume_download">Résumé (PDF)</a></li>
+      </ul>
+    </nav>
 
-      <nav class="foot-nav" aria-label="Footer">
-        <ul class="flex flex-col gap-1">
-          {navItems.map((n) => <li><a href={n.href} class="foot-link small">{n.label}</a></li>)}
-        </ul>
-      </nav>
-
-      <ul class="foot-social flex flex-col gap-1">
+    <div>
+      <p class="meta">Elsewhere</p>
+      <ul role="list" class="footer-list">
         {
-          socials
-            .filter((s) => s.icon !== 'mail')
-            .map((s) => (
-              <li>
-                <a href={s.url} target="_blank" rel="noopener noreferrer" class="foot-link small">
-                  {s.label}
-                </a>
-              </li>
-            ))
+          socials.map((s) => (
+            <li>
+              <a href={s.url} {...(s.icon === 'mail' ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+                {s.icon === 'mail' ? profile.email : s.label}
+              </a>
+            </li>
+          ))
         }
       </ul>
-
-      <div class="foot-time small">
-        <p class="inline-flex items-center gap-2"><span class="pulse"></span>Open to internships &amp; freelance</p>
-        <p class="muted mt-1">Bengaluru, India</p>
-        <p class="figures mt-1"><time id="localTime">IST</time></p>
-      </div>
     </div>
+  </div>
 
-    <p class="foot-legal small muted">&copy; {year} Awadh Kishor Singh</p>
+  <div class="wrap footer-base">
+    <p class="meta">© {year} {profile.name}</p>
+    <p class="meta">{profile.location}</p>
   </div>
 </footer>
 
 <style>
-  .foot {
-    margin-top: var(--section-gap);
-    padding: 0 0 2rem;
+  .footer {
+    margin-top: var(--section);
+    border-top: 1px solid var(--border);
+    padding-top: 56px;
   }
-  .foot > .wrap {
-    padding-top: clamp(2.5rem, 2rem + 3vw, 4rem);
-    padding-bottom: 2rem;
-    background: var(--surface);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-1);
-    width: calc(100% - 2 * var(--margin));
-    max-width: 1120px;
-    padding-left: clamp(1.5rem, 1rem + 2vw, 3rem);
-    padding-right: clamp(1.5rem, 1rem + 2vw, 3rem);
+  .footer-grid {
+    display: grid;
+    gap: 40px;
   }
-  .foot-top {
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+  }
+  .footer-name {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    line-height: 1.1;
+  }
+  .footer-pos {
+    margin-top: 12px;
+    max-width: 44ch;
+  }
+  .footer-avail {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 20px;
+    font-size: 0.9375rem;
+  }
+  .footer-avail .dot-live {
+    transform: translateY(-1px);
+  }
+  .footer-list {
+    margin-top: 14px;
+    display: grid;
+    gap: 8px;
+  }
+  .footer-list a {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    transition: color 200ms var(--ease);
+  }
+  .footer-list a:hover {
+    color: var(--text);
+  }
+  .footer-base {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     justify-content: space-between;
-    gap: 1.5rem 2rem;
-    padding-bottom: clamp(2.5rem, 2rem + 3vw, 5rem);
+    gap: 8px 24px;
+    margin-top: 56px;
+    padding-block: 24px 96px;
+    border-top: 1px solid var(--border);
   }
-  .foot-email {
-    font-family: var(--font-display);
-    font-size: var(--step-head);
-    font-weight: 400;
-    color: var(--ink);
-    line-height: 1.05;
-    overflow-wrap: anywhere;
-    transition: color 0.2s ease;
-  }
-  .foot-email:hover {
-    color: var(--accent);
-  }
-  .foot-grid {
-    row-gap: 2rem;
-    padding-top: 2rem;
-    box-shadow: 0 -1px 0 var(--line);
-  }
-  .foot-statement {
-    grid-column: 1 / span 5;
-    max-width: 44ch;
-    color: var(--muted);
-  }
-  .foot-nav {
-    grid-column: 7 / span 2;
-  }
-  .foot-social {
-    grid-column: 9 / span 2;
-  }
-  .foot-time {
-    grid-column: 11 / span 2;
-  }
-  .foot-time p {
-    font-size: inherit;
-    line-height: 1.5;
-  }
-  .foot-time p.muted {
-    color: var(--muted);
-  }
-  .foot-link {
-    color: var(--ink);
-    font-weight: 500;
-    transition: color 0.15s ease;
-  }
-  .foot-link:hover {
-    color: var(--accent);
-  }
-  .foot-legal {
-    margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem);
-  }
-
-  @media (max-width: 899px) {
-    .foot-statement {
-      grid-column: 1 / -1;
-    }
-    .foot-nav {
-      grid-column: 1 / span 4;
-    }
-    .foot-social {
-      grid-column: 5 / span 4;
-    }
-    .foot-time {
-      grid-column: 9 / span 4;
-    }
-  }
-  @media (max-width: 559px) {
-    .foot-nav,
-    .foot-social {
-      grid-column: span 6;
-    }
-    .foot-time {
-      grid-column: 1 / -1;
+  @media (min-width: 768px) {
+    .footer-base {
+      padding-bottom: 32px;
     }
   }
 </style>
-
-<script>
-  // The local time in Bengaluru, refreshed every half minute.
-  const el = document.getElementById('localTime');
-  const fmt = new Intl.DateTimeFormat('en-IN', {
-    timeZone: 'Asia/Kolkata',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  });
-  const tick = () => {
-    if (el) el.textContent = `${fmt.format(new Date())} IST`;
-  };
-  tick();
-  setInterval(tick, 30_000);
-</script>

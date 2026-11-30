@@ -1,178 +1,176 @@
 ---
+/**
+ * Every page renders through this layout: head tags, theme, fonts, nav, footer,
+ * the mobile "Hire me" pill, section reveals and analytics events.
+ */
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/global.css';
+import serifFont from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
+import sansFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+
+import SEO, { type Crumb } from '../components/SEO.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title?: string;
-  description?: string;
+  description: string;
   ogImage?: string;
-  canonical?: string;
+  jsonLd?: Record<string, unknown>[];
+  breadcrumbs?: Crumb[];
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  /** Analytics event pushed when the page loads, e.g. case_study_view. */
+  pageEvent?: { event: string; [key: string]: string };
+  /** Hide the floating mobile "Hire me" pill (e.g. on /contact). */
+  hidePill?: boolean;
 }
 
-const {
-  title = 'Awadh Kishor Singh | Full Stack AI Developer',
-  description = 'Awadh Kishor Singh — Full Stack AI Developer in Bengaluru building production-ready web apps with React, Next.js, NestJS and Node.js, with applied ML and LLM experience. Data Science undergraduate at IIT Madras.',
-  ogImage = '/og-default.png',
-  canonical = Astro.url.href,
-} = Astro.props;
-
-const siteUrl = 'https://awadh.tech';
-const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
-
-const personSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Awadh Kishor Singh',
-  alternateName: ['imawadh', 'im_awadh_'],
-  url: siteUrl,
-  jobTitle: 'Full Stack AI Developer',
-  description,
-  email: 'mailto:awadhkishorsingh241@gmail.com',
-  telephone: '+91-79850-00241',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Bengaluru',
-    addressRegion: 'Karnataka',
-    addressCountry: 'IN',
-  },
-  alumniOf: {
-    '@type': 'EducationalOrganization',
-    name: 'Indian Institute of Technology Madras',
-  },
-  knowsAbout: [
-    'Full Stack Development',
-    'React',
-    'Next.js',
-    'TypeScript',
-    'Node.js',
-    'Express.js',
-    'NestJS',
-    'Python',
-    'scikit-learn',
-    'MongoDB',
-    'PostgreSQL',
-    'REST API Development',
-    'System Design',
-    'Machine Learning',
-    'Large Language Models',
-    'Android Development',
-    'iOS Development',
-    'Data Structures and Algorithms',
-  ],
-  sameAs: [
-    'https://github.com/imawadh',
-    'https://in.linkedin.com/in/imawadh',
-    'https://x.com/im_awadh_',
-    'https://www.instagram.com/im_awadh_/',
-  ],
-};
-
-const websiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Awadh Kishor Singh — Portfolio',
-  url: siteUrl,
-  author: { '@type': 'Person', name: 'Awadh Kishor Singh' },
-  inLanguage: 'en',
-};
+const { hidePill = false, pageEvent, ...seo } = Astro.props;
+const gtmId = 'GTM-MP8BCT3J';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <!-- Google Tag Manager -->
-    <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-MP8BCT3J');</script>
-    <!-- End Google Tag Manager -->
+    <!-- Theme before first paint: saved choice, else the system setting. -->
+    <script is:inline>
+      (function () {
+        var t;
+        try {
+          t = localStorage.getItem('theme');
+        } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = t;
+        document.documentElement.classList.add('js');
+      })();
+    </script>
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0D12" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAF7" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#f4f5fa" />
-    <meta name="color-scheme" content="light" />
+    <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
 
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="author" content="Awadh Kishor Singh" />
-    <meta
-      name="keywords"
-      content="Awadh Kishor Singh, imawadh, im_awadh_, Full Stack AI Developer, Full Stack Developer, AI Developer, Next.js Developer, React Developer, Node.js, NestJS, Bengaluru Developer, IIT Madras, Software Engineer"
-    />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <SEO {...seo} />
 
-    <link rel="canonical" href={canonical} />
-
-    <!-- Marks the page as scripted so entrance animations may hide content until it enters. -->
-    <script is:inline>document.documentElement.classList.add('js');</script>
-
-    <!-- Fonts: Young Serif (headlines) and Figtree (text), from Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap"
-    />
-
-    <!-- Open Graph -->
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={absoluteOgImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={title} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Awadh Kishor Singh — Portfolio" />
-    <meta property="og:locale" content="en_US" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@im_awadh_" />
-    <meta name="twitter:creator" content="@im_awadh_" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={absoluteOgImage} />
-    <meta name="twitter:image:alt" content={title} />
-
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <!-- Structured data -->
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    <!-- Analytics: the GTM container loads after the page is idle so it never blocks rendering. -->
+    <script is:inline define:vars={{ gtmId, pageEvent: pageEvent ?? null }}>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      if (pageEvent) window.dataLayer.push(pageEvent);
+      var loadGtm = function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
+        document.head.appendChild(s);
+      };
+      window.addEventListener('load', function () {
+        ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(loadGtm, { timeout: 3000 });
+      });
+    </script>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MP8BCT3J"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    <slot />
+    <a href="#main" class="skip-link">Skip to content</a>
+    <Navbar />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
 
-    <!-- Entrances: each [data-rise] element rises once as it enters the viewport. -->
+    {
+      !hidePill && (
+        <a href="/contact?type=freelance" class="hire-pill" data-hire-pill data-track="hire_me_click" aria-hidden="true" tabindex="-1">
+          <span class="dot-live" aria-hidden="true" />
+          Hire me
+        </a>
+      )
+    }
+
     <script>
-      const risers = document.querySelectorAll<HTMLElement>('[data-rise]');
-      if (!('IntersectionObserver' in window)) {
-        risers.forEach((el) => el.classList.add('is-in'));
+      // Section reveal: fade and rise once as each [data-reveal] enters the viewport.
+      const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        items.forEach((el) => el.classList.add('is-in'));
       } else {
         const io = new IntersectionObserver(
           (entries) => {
             for (const e of entries) {
-              if (e.isIntersecting) {
-                e.target.classList.add('is-in');
-                io.unobserve(e.target);
-              }
+              if (!e.isIntersecting) continue;
+              e.target.classList.add('is-in');
+              io.unobserve(e.target);
             }
           },
-          { rootMargin: '0px 0px -8% 0px' }
+          { rootMargin: '0px 0px -6% 0px' },
         );
-        risers.forEach((el) => io.observe(el));
+        items.forEach((el) => io.observe(el));
       }
+
+      // Mobile "Hire me" pill: appears once the first screen has scrolled away.
+      const pill = document.querySelector<HTMLElement>('[data-hire-pill]');
+      if (pill) {
+        const update = () => {
+          const show = window.scrollY > window.innerHeight * 0.75;
+          pill.classList.toggle('is-shown', show);
+          pill.setAttribute('aria-hidden', String(!show));
+          pill.tabIndex = show ? 0 : -1;
+        };
+        update();
+        window.addEventListener('scroll', update, { passive: true });
+      }
+
+      // Analytics: any element with data-track pushes that event to the dataLayer on click.
+      document.addEventListener('click', (e) => {
+        const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
+        if (!el) return;
+        const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+        (w.dataLayer ||= []).push({ event: el.dataset.track, link_url: el.getAttribute('href') ?? undefined });
+      });
     </script>
+
+    <style>
+      .hire-pill {
+        position: fixed;
+        left: 50%;
+        bottom: 16px;
+        z-index: 40;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 0 22px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--on-accent);
+        font-weight: 600;
+        box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+        transform: translate(-50%, 140%);
+        transition: transform 300ms var(--ease);
+      }
+      .hire-pill .dot-live {
+        background: var(--on-accent);
+        animation: none;
+      }
+      .hire-pill.is-shown {
+        transform: translate(-50%, 0);
+      }
+      @media (min-width: 768px) {
+        .hire-pill {
+          display: none;
+        }
+      }
+    </style>
   </body>
 </html>

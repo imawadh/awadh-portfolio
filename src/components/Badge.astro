@@ -1,0 +1,52 @@
+---
+/** Small status label. "live" shows the accent-2 dot; "progress" uses the warn colour. */
+interface Props {
+  tone?: 'neutral' | 'live' | 'progress' | 'accent';
+  class?: string;
+}
+const { tone = 'neutral', class: className } = Astro.props;
+---
+
+<span class:list={['badge', `badge-${tone}`, className]}>
+  {tone === 'live' && <span class="badge-dot" aria-hidden="true" />}
+  <slot />
+</span>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--accent-2);
+  }
+  .badge-progress {
+    border-color: color-mix(in srgb, var(--warn) 60%, var(--border));
+    color: var(--text);
+  }
+  .badge-progress::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--warn);
+  }
+  .badge-accent {
+    border-color: var(--accent-soft);
+    color: var(--accent);
+  }
+</style>

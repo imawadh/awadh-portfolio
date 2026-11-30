@@ -1,0 +1,100 @@
+---
+/**
+ * Head tags for every page: title, description, canonical, Open Graph, Twitter and JSON-LD.
+ * Title pattern and copy rules: REDESIGN.md section 6.
+ */
+import { site, profile, socials } from '../data/profile';
+import { topSkills, skillGroups } from '../data/skills';
+
+export interface Crumb {
+  name: string;
+  path: string;
+}
+
+interface Props {
+  /** Page name. Omit on the homepage. */
+  title?: string;
+  description: string;
+  /** Path of the 1200x630 OG image, e.g. /og/work.png. */
+  ogImage?: string;
+  /** Extra JSON-LD objects for this page. */
+  jsonLd?: Record<string, unknown>[];
+  breadcrumbs?: Crumb[];
+  noindex?: boolean;
+  type?: 'website' | 'article';
+}
+
+const { title, description, ogImage = '/og/home.png', jsonLd = [], breadcrumbs, noindex = false, type = 'website' } =
+  Astro.props;
+
+const fullTitle = title
+  ? `${title} · ${profile.name}, ${profile.title}`
+  : `${profile.name} · ${profile.titleLong}`;
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const canonical = new URL(path, site.url).href;
+const image = new URL(ogImage, site.url).href;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${site.url}/#person`,
+  name: profile.name,
+  alternateName: [profile.handle, profile.socialHandle],
+  url: site.url,
+  jobTitle: profile.title,
+  email: `mailto:${profile.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Indian Institute of Technology Madras' },
+  knowsAbout: [...new Set([...topSkills, ...skillGroups.flatMap((g) => g.items)])],
+  sameAs: socials.filter((s) => s.icon !== 'mail').map((s) => s.url),
+};
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  name: profile.name,
+  url: site.url,
+  inLanguage: 'en',
+  publisher: { '@id': `${site.url}/#person` },
+};
+
+const crumbs = breadcrumbs && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Home', path: '/' }, ...breadcrumbs].map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.name,
+    item: new URL(c.path, site.url).href,
+  })),
+};
+
+const schemas = [person, website, ...(crumbs ? [crumbs] : []), ...jsonLd];
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<meta name="author" content={profile.name} />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+<link rel="canonical" href={canonical} />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={profile.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={fullTitle} />
+<meta property="og:locale" content="en_US" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@im_awadh_" />
+<meta name="twitter:creator" content="@im_awadh_" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+
+{schemas.map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />)}
