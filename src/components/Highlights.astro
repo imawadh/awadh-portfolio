@@ -1,0 +1,54 @@
+---
+/**
+ * Text panel used in place of a screenshot for internship work, where screenshots
+ * cannot be shared. It is not a browser frame and never promises screenshots.
+ */
+interface Props {
+  label: string;
+  lines: string[];
+}
+const { label, lines } = Astro.props;
+---
+
+<div class="hl">
+  <p class="meta">{label}</p>
+  <ul role="list">
+    {
+      lines.map((l) => (
+        <li>
+          <span aria-hidden="true">→</span> {l}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .hl {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 12px;
+    height: 100%;
+    min-height: 180px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background:
+      radial-gradient(80% 90% at 0% 0%, var(--hero-glow), transparent 70%),
+      radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0) 0 0 / 18px 18px,
+      var(--surface-2);
+  }
+  .hl .meta {
+    font-size: 0.75rem;
+  }
+  ul {
+    display: grid;
+    gap: 6px;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  span {
+    color: var(--accent);
+  }
+</style>

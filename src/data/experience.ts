@@ -6,6 +6,8 @@
 
 export interface Job {
   slug: string;
+  /** Every role is either an internship or freelance work. */
+  kind: 'internship' | 'freelance';
   company: string;
   role: string;
   /** Display dates, e.g. "Aug 2026". */
@@ -24,6 +26,7 @@ export interface Job {
 export const jobs: Job[] = [
   {
     slug: 'cadabams-group',
+    kind: 'internship',
     company: "Cadabam's Group",
     role: 'Software Engineer Intern',
     start: 'Aug 2026',
@@ -55,6 +58,7 @@ export const jobs: Job[] = [
   },
   {
     slug: 'iaverse',
+    kind: 'internship',
     company: 'IAVerse',
     role: 'Full Stack Engineer Intern',
     start: 'Feb 2026',
@@ -70,11 +74,12 @@ export const jobs: Job[] = [
   },
   {
     slug: 'kaika-ai',
+    kind: 'internship',
     company: 'Kaika AI',
     role: 'Full Stack AI Engineer',
     start: 'Nov 2025',
     end: 'Feb 2026',
-    location: 'Japan, remote, part-time',
+    location: 'Japan, remote, part-time internship',
     highlights: [
       "Built the full-stack web app for Kaika AI's workforce alignment platform (Next.js, React, Node.js, Express).",
       "Trained a scikit-learn model in Python that generates employee alignment scores, the platform's core scoring engine.",
@@ -85,6 +90,7 @@ export const jobs: Job[] = [
   },
   {
     slug: 'srs-classes',
+    kind: 'freelance',
     company: 'SRS Classes',
     role: 'Full Stack Developer (Freelance)',
     start: 'Nov 2024',

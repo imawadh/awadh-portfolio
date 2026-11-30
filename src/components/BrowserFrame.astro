@@ -1,17 +1,12 @@
 ---
-/**
- * A screenshot inside a minimal browser chrome. With no screenshot it shows a typed
- * placeholder (client work without approved screenshots) instead of a fake image.
- */
+/** A real screenshot inside a minimal browser chrome. */
 interface Props {
-  src?: string;
-  alt?: string;
+  src: string;
+  alt: string;
   url?: string;
-  label?: string;
-  lines?: string[];
   eager?: boolean;
 }
-const { src, alt = '', url, label, lines = [], eager = false } = Astro.props;
+const { src, alt, url, eager = false } = Astro.props;
 const host = url ? url.replace(/^https?:\/\//, '').replace(/\/$/, '') : undefined;
 ---
 
@@ -20,30 +15,15 @@ const host = url ? url.replace(/^https?:\/\//, '').replace(/\/$/, '') : undefine
     <span></span><span></span><span></span>
     {host && <p class="frame-url">{host}</p>}
   </div>
-  {
-    src ? (
-      <img
-        src={src}
-        alt={alt}
-        width="1440"
-        height="900"
-        loading={eager ? 'eager' : 'lazy'}
-        decoding="async"
-        class="frame-img"
-      />
-    ) : (
-      <div class="frame-empty">
-        <p class="meta">{label ?? 'Client work · private'}</p>
-        <ul role="list">
-          {lines.map((l) => (
-            <li>
-              <span aria-hidden="true">→</span> {l}
-            </li>
-          ))}
-        </ul>
-      </div>
-    )
-  }
+  <img
+    src={src}
+    alt={alt}
+    width="1440"
+    height="900"
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    class="frame-img"
+  />
 </div>
 
 <style>
@@ -84,26 +64,5 @@ const host = url ? url.replace(/^https?:\/\//, '').replace(/\/$/, '') : undefine
     aspect-ratio: 1440 / 900;
     object-fit: cover;
     object-position: top center;
-  }
-  .frame-empty {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 14px;
-    aspect-ratio: 1440 / 900;
-    padding: 24px;
-    background:
-      radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0) 0 0 / 18px 18px,
-      var(--surface-2);
-  }
-  .frame-empty ul {
-    display: grid;
-    gap: 6px;
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    line-height: 1.5;
-  }
-  .frame-empty span {
-    color: var(--accent);
   }
 </style>

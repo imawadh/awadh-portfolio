@@ -17,6 +17,7 @@ const { jobs, compact = false } = Astro.props;
         <span class="tl-dot" aria-hidden="true" />
         <div class="tl-head">
           <p class="meta tl-dates">
+            <span class:list={['tl-kind', `tl-kind-${j.kind}`]}>{j.kind === 'internship' ? 'Internship' : 'Freelance'}</span>
             {j.start} – {j.end}
           </p>
           <h3 class="tl-company">{j.company}</h3>
@@ -102,7 +103,22 @@ const { jobs, compact = false } = Astro.props;
     }
   }
   .tl-dates {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
     font-size: 0.75rem;
+  }
+  .tl-kind {
+    padding: 2px 8px;
+    border: 1px solid var(--accent-soft);
+    border-radius: 999px;
+    color: var(--accent);
+    font-size: 0.6875rem;
+  }
+  .tl-kind-freelance {
+    border-color: color-mix(in srgb, var(--accent-2) 45%, var(--border));
+    color: var(--accent-2);
   }
   .tl-company {
     margin-top: 6px;

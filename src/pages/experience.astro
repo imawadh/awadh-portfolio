@@ -18,7 +18,7 @@ import { profile } from '../data/profile';
   <PageHeader
     eyebrow="Experience"
     title="Two years of shipping production work."
-    lede="Internships, remote contracts and freelance builds, newest first. Every role shipped something real users touch."
+    lede="Two kinds of work, newest first: internships with product companies, and freelance builds for my own clients. Every role shipped something real users touch."
   >
     <div class="head-cta">
       <Button href={profile.resumeUrl} variant="secondary" data-track="resume_download">Download résumé (PDF)</Button>
@@ -26,17 +26,23 @@ import { profile } from '../data/profile';
   </PageHeader>
 
   <section class="wrap section" aria-labelledby="roles-title">
-    <h2 id="roles-title" class="sr-only">Roles</h2>
-    <Timeline jobs={jobs} />
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="meta">Internships</span>
+        <h2 id="roles-title">Internships</h2>
+      </div>
+    </div>
+    <Timeline jobs={jobs.filter((j) => j.kind === 'internship')} />
   </section>
 
   <section class="wrap section" aria-labelledby="free-title">
     <div class="section-head" data-reveal>
       <div>
         <span class="meta">Freelance</span>
-        <h2 id="free-title">Freelance clients</h2>
+        <h2 id="free-title">Freelance work</h2>
       </div>
     </div>
+    <Timeline jobs={jobs.filter((j) => j.kind === 'freelance')} />
     <ul class="free" role="list">
       {
         freelanceClients.map((c, i) => {
@@ -44,7 +50,7 @@ import { profile } from '../data/profile';
           return (
             <li data-reveal style={`--i: ${i}`}>
               <a href={`/work/${c.project}`} class="card card-hover free-card">
-                <span class="meta">{c.country ?? 'Freelance'}</span>
+                <span class="meta">{c.country ? `Freelance · ${c.country}` : 'Freelance'}</span>
                 <span class="free-name">{c.name}</span>
                 <span class="muted">{p?.outcome}</span>
                 <span class="free-cta">Case study →</span>
@@ -93,6 +99,7 @@ import { profile } from '../data/profile';
   .free {
     display: grid;
     gap: 16px;
+    margin-top: 28px;
   }
   @media (min-width: 768px) {
     .free {

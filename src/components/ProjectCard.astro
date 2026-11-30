@@ -1,5 +1,6 @@
 ---
 import BrowserFrame from './BrowserFrame.astro';
+import Highlights from './Highlights.astro';
 import { shots } from '../data/shots';
 import { categoryLabel, type Project } from '../data/projects';
 
@@ -17,14 +18,13 @@ const href = `/work/${p.slug}`;
 
 <article class:list={['pcard card card-hover', { 'pcard-wide': wide }]}>
   <div class="pcard-media">
-    <BrowserFrame
-      src={shot?.src}
-      alt={shot ? `${p.client} website, home screen` : undefined}
-      url={p.live}
-      label={`${p.client} · ${categoryLabel[p.category].toLowerCase()}, screenshots coming`}
-      lines={[...p.story.results, ...(p.period ? [p.period] : [])]}
-      eager={eager}
-    />
+    {
+      shot ? (
+        <BrowserFrame src={shot.src} alt={`${p.client} website, home screen`} url={p.live} eager={eager} />
+      ) : (
+        <Highlights label={`${categoryLabel[p.category]} · ${p.period ?? 'Highlights'}`} lines={p.story.results} />
+      )
+    }
   </div>
   <div class="pcard-body">
     <p class="meta pcard-meta">
@@ -130,9 +130,8 @@ const href = `/work/${p.slug}`;
     .pcard-wide .pcard-title {
       font-size: 2rem;
     }
-    /* No screenshot yet: a shorter placeholder keeps the flagship card compact. */
-    .pcard-wide :global(.frame-empty) {
-      aspect-ratio: 16 / 7;
+    .pcard-wide .pcard-media > :global(.hl) {
+      min-height: 220px;
     }
   }
 </style>

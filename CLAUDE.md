@@ -11,3 +11,5 @@ Astro 6 + Tailwind portfolio, hosted on AWS Amplify. Do not switch frameworks.
 Confirmed values (30 Nov 2026): CGPA 8.33, graduation Dec 2027, IAVerse start Feb 2026, Docker listed, phone shown on the contact page only (not in JSON-LD), Prsnn has 100+ users (cities and rating not confirmed).
 
 Theme: dark only (Awadh's decision, 30 Nov 2026). The light theme and toggle from REDESIGN.md 4.1 were removed; do not add them back.
+
+Work categories: only Internship (Cadabam's Group, IAVerse, Kaika AI) and Freelance (SRS Classes, EVAA, Axiora, Prsnn), plus Personal builds. Never say "client work". Internships have no screenshots or public links; do not ask for or promise them.

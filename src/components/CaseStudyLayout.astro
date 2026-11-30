@@ -33,7 +33,7 @@ const links = [
 ];
 
 const facts = [
-  { k: 'Client', v: p.country ? `${p.client} · ${p.country}` : p.client },
+  { k: p.category === 'internship' ? 'Company' : 'Client', v: p.country ? `${p.client} · ${p.country}` : p.client },
   { k: 'Role', v: p.role },
   ...(p.period ? [{ k: 'When', v: p.period }] : []),
   { k: 'Type', v: categoryLabel[p.category] },
@@ -74,7 +74,6 @@ const showTodos = import.meta.env.DEV && (p.todo?.length ?? 0) > 0;
       <div class="cs-badges">
         <Badge tone="accent">{categoryLabel[p.category]}</Badge>
         {p.country && <Badge>{p.country}</Badge>}
-        {p.privateCode && <Badge>Private code</Badge>}
       </div>
       <h1>{title}</h1>
       <p class="lede cs-outcome">{p.outcome}</p>
@@ -102,9 +101,9 @@ const showTodos = import.meta.env.DEV && (p.todo?.length ?? 0) > 0;
       }
     </header>
 
-    <div class="wrap cs-gallery">
-      {
-        desktop.length > 0 ? (
+    {
+      desktop.length > 0 && (
+        <div class="wrap cs-gallery">
           <div class="gallery" tabindex="0" aria-label={`${title} screenshots, scroll sideways`}>
             {desktop.map((f, n) => (
               <figure class="g-desk">
@@ -117,11 +116,9 @@ const showTodos = import.meta.env.DEV && (p.todo?.length ?? 0) > 0;
               </figure>
             ))}
           </div>
-        ) : (
-          <BrowserFrame label={`${p.client} · ${categoryLabel[p.category].toLowerCase()}, screenshots coming`} lines={p.story.results} url={p.live} />
-        )
-      }
-    </div>
+        </div>
+      )
+    }
 
     {
       showTodos && (
@@ -135,7 +132,7 @@ const showTodos = import.meta.env.DEV && (p.todo?.length ?? 0) > 0;
 
     <div class="wrap cs-body">
       <section class="cs-sec" aria-labelledby="ctx" data-reveal>
-        <h2 id="ctx" class="cs-h">Client and context</h2>
+        <h2 id="ctx" class="cs-h">{p.category === 'internship' ? 'Company and context' : 'Client and context'}</h2>
         <div class="cs-main"><p>{p.story.context}</p></div>
       </section>
 
@@ -200,7 +197,7 @@ const showTodos = import.meta.env.DEV && (p.todo?.length ?? 0) > 0;
                 ))}
               </ul>
             ) : (
-              <p class="muted">{categoryLabel[p.category]}. The code is private and public links are still being approved.</p>
+              <p class="muted">Internship work. The code belongs to the company, so there are no public links or screenshots.</p>
             )
           }
         </div>
@@ -277,15 +274,7 @@ const showTodos = import.meta.env.DEV && (p.todo?.length ?? 0) > 0;
   .cs-gallery {
     margin-top: 32px;
   }
-  /* No screenshots yet: keep the placeholder short instead of a full screen-sized frame. */
-  .cs-gallery :global(.frame-empty) {
-    aspect-ratio: 16 / 9;
-  }
-  @media (min-width: 768px) {
-    .cs-gallery :global(.frame-empty) {
-      aspect-ratio: 16 / 4.5;
-    }
-  }
+
   .gallery {
     display: flex;
     gap: 16px;

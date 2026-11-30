@@ -10,7 +10,8 @@
  * "4.9/5 rating" claims are NOT confirmed, so they are left out.
  */
 
-export type ProjectCategory = 'internship' | 'client' | 'freelance' | 'personal';
+/** Work is either an internship or freelance; personal builds are the third group. Never "client work". */
+export type ProjectCategory = 'internship' | 'freelance' | 'personal';
 
 export interface ProjectLink {
   label: string;
@@ -44,7 +45,7 @@ export interface Project {
   homeFeatured: boolean;
   /** Screenshots exist in public/work/<slug>/ (see shots.ts). */
   hasShots: boolean;
-  /** No public code because it was built for a company (internship or client work). */
+  /** No public code: built during an internship, so the code belongs to the company. */
   privateCode?: boolean;
   story: CaseStudy;
   /** Things Awadh still needs to supply. Rendered as visible TODOs in dev only. */
@@ -110,7 +111,6 @@ export const projects: Project[] = [
         'One CRM API for every site, replacing Freshsales and Odoo.',
       ],
     },
-    todo: ['Add 2 to 3 screenshots and the live URLs Awadh approves.'],
     description:
       'Healthcare web platform: thousands of pages migrated to Next.js, a unified CRM lead pipeline, OTP doctor booking, analytics and CI/CD.',
     tags: ['Next.js', 'TypeScript', 'AWS Amplify', 'PostgreSQL'],
@@ -194,8 +194,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'kaika-ai',
-    category: 'client',
-    type: 'client',
+    category: 'internship',
+    type: 'internship',
     index: '02',
     name: 'Kaika AI',
     client: 'Kaika AI',
@@ -210,7 +210,7 @@ export const projects: Project[] = [
     privateCode: true,
     story: {
       context:
-        'Kaika AI is a Japanese company building a workforce alignment platform. I worked with them remotely, part-time, from Nov 2025 to Feb 2026.',
+        'Kaika AI is a Japanese company building a workforce alignment platform. I interned with them remotely, part-time, as a Full Stack AI Engineer from Nov 2025 to Feb 2026.',
       problem: 'The platform needed its full-stack web app and a scoring engine that produces employee alignment scores.',
       built: [
         "The full-stack web app for the platform (Next.js, React, Node.js, Express).",
@@ -219,7 +219,6 @@ export const projects: Project[] = [
       ],
       results: ["The ML model is the platform's core scoring engine, running in production on AWS."],
     },
-    todo: ['Add screenshots and any public link Awadh approves.'],
     description: 'Workforce alignment platform with an ML scoring engine. Next.js, Node, Express, Python, scikit-learn, AWS.',
     tags: ['Next.js', 'Node.js', 'scikit-learn', 'AWS'],
     status: 'live',
@@ -386,7 +385,6 @@ export const featuredProjects = legacyProjects.filter((p) => p.featured);
 
 export const categoryLabel: Record<ProjectCategory, string> = {
   internship: 'Internship',
-  client: 'Client work',
   freelance: 'Freelance',
   personal: 'Personal',
 };
