@@ -1,6 +1,5 @@
 /** Design tokens live as CSS variables in src/styles/global.css (REDESIGN.md 4.1). */
 module.exports = {
-  darkMode: ['selector', '[data-theme="dark"]'],
   content: ['./src/**/*.{astro,html,js,ts,jsx,tsx,md,mdx}'],
   theme: {
     extend: {

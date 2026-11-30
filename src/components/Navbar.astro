@@ -1,6 +1,5 @@
 ---
 /** Sticky top bar. Blurs once the page scrolls; becomes a sheet menu under 768px. */
-import ThemeToggle from './ThemeToggle.astro';
 import Button from './Button.astro';
 import { profile } from '../data/profile';
 
@@ -33,7 +32,6 @@ const active = (href: string) => path === href || path.startsWith(`${href}/`);
     </ul>
 
     <div class="nav-actions">
-      <ThemeToggle />
       <Button href="/contact?type=freelance" size="sm" class="nav-hire" data-track="hire_me_click">Hire me</Button>
       <button type="button" class="menu-btn" aria-label="Open menu" aria-haspopup="dialog" data-menu-open>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">

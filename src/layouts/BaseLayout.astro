@@ -34,26 +34,13 @@ const gtmId = 'GTM-MP8BCT3J';
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Theme before first paint: saved choice, else the system setting. -->
-    <script is:inline>
-      (function () {
-        var t;
-        try {
-          t = localStorage.getItem('theme');
-        } catch (e) {}
-        if (t !== 'light' && t !== 'dark') {
-          t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        }
-        document.documentElement.dataset.theme = t;
-        document.documentElement.classList.add('js');
-      })();
-    </script>
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0D12" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAF7" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <meta name="theme-color" content="#0B0D12" />
+    <meta name="color-scheme" content="dark" />
     <meta name="generator" content={Astro.generator} />
     <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />

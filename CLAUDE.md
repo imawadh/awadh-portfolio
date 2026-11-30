@@ -9,3 +9,5 @@ Astro 6 + Tailwind portfolio, hosted on AWS Amplify. Do not switch frameworks.
 - Before saying a phase is done: `npm run build` and `npx astro check` must pass.
 
 Confirmed values (30 Nov 2026): CGPA 8.33, graduation Dec 2027, IAVerse start Feb 2026, Docker listed, phone shown on the contact page only (not in JSON-LD), Prsnn has 100+ users (cities and rating not confirmed).
+
+Theme: dark only (Awadh's decision, 30 Nov 2026). The light theme and toggle from REDESIGN.md 4.1 were removed; do not add them back.
