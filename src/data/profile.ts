@@ -26,8 +26,8 @@ export const profile = {
   availability: 'Open to freelance projects and paid full-stack internships (remote or Bengaluru)',
   /** Résumé PDF. REDESIGN.md wants /resume.pdf; the file is still /My-Resume.pdf until Phase 6. */
   resumeUrl: '/My-Resume.pdf',
-  /** TODO(Awadh): supply a professional headshot for the About section. */
-  headshot: null as string | null,
+  /** Portrait already hosted for the old site. TODO(Awadh): swap in a new professional headshot if you have one. */
+  headshot: 'https://awadh-portfolio-website.s3.ap-south-1.amazonaws.com/images/awadh-about.webp',
 } as const;
 
 export interface Social {
@@ -71,3 +71,17 @@ export const stats: { value: string; label: string }[] = [
   { value: '2,100+', label: 'GitHub commits' },
   { value: '1,000+', label: 'DSA problems solved (LeetCode, Codeforces)' },
 ];
+
+/** About copy. Every claim here is in REDESIGN.md section 2. */
+export const about = {
+  short:
+    "I'm Awadh, a full-stack engineer in Bengaluru. I take products from database to deploy: Next.js and React on the front, Node.js or NestJS behind, PostgreSQL or MongoDB underneath, shipped on AWS or Vercel.",
+  ai: "I also bring applied ML. At Kaika AI I trained the scikit-learn model that generates employee alignment scores, the core of their platform, and I work with LLM integrations.",
+  study:
+    "I'm studying for a BS in Data Science & Applications at IIT Madras (CGPA 8.33), and I'm learning Android and iOS, with my first app in development.",
+  long: [
+    "I'm a full-stack engineer based in Bengaluru, working remote across time zones. Over the last two years I've shipped production web apps for startups and growing companies in India, Japan and Singapore.",
+    "Most recently, at Cadabam's Group, I moved Webflow, WordPress and Lovable sites to Next.js on AWS Amplify, sent every lead into one CRM with source tracking, and built OTP-verified doctor booking. Before that, at IAVerse, I migrated a 1,200+ page WordPress ecosystem to Next.js with zero data loss.",
+    "I care about the parts clients feel: pages that load fast, rankings that survive a migration, analytics that answer real questions, and handovers a team can maintain.",
+  ],
+};

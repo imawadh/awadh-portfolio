@@ -1,0 +1,166 @@
+---
+/** Vertical timeline: company, role, dates in mono, two highlights, the rest behind "Read more". */
+import type { Job } from '../data/experience';
+
+interface Props {
+  jobs: Job[];
+  /** Hide the "Read more" extras and stack (homepage preview). */
+  compact?: boolean;
+}
+const { jobs, compact = false } = Astro.props;
+---
+
+<ol class="tl" role="list">
+  {
+    jobs.map((j, i) => (
+      <li class="tl-item" data-reveal style={`--i: ${i}`}>
+        <span class="tl-dot" aria-hidden="true" />
+        <div class="tl-head">
+          <p class="meta tl-dates">
+            {j.start} – {j.end}
+          </p>
+          <h3 class="tl-company">{j.company}</h3>
+          <p class="tl-role">
+            {j.role}
+            <span class="muted"> · {j.location}{j.note ? ` · ${j.note}` : ''}</span>
+          </p>
+        </div>
+        <ul class="tl-points" role="list">
+          {j.highlights.slice(0, 2).map((h) => <li>{h}</li>)}
+        </ul>
+        {!compact && j.highlights.length > 2 && (
+          <details class="tl-more">
+            <summary>
+              <span class="tl-more-open">Read more ({j.highlights.length - 2})</span>
+              <span class="tl-more-close">Show less</span>
+            </summary>
+            <ul class="tl-points" role="list">
+              {j.highlights.slice(2).map((h) => <li>{h}</li>)}
+            </ul>
+          </details>
+        )}
+        {!compact && (
+          <ul class="tl-stack" role="list" aria-label="Stack">
+            {j.stack.map((s) => <li class="chip">{s}</li>)}
+          </ul>
+        )}
+        {j.project && (
+          <a class="link tl-case" href={`/work/${j.project}`}>
+            Case study →
+          </a>
+        )}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .tl {
+    position: relative;
+    display: grid;
+    gap: 40px;
+    padding-left: 28px;
+  }
+  .tl::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--border);
+  }
+  .tl-item {
+    position: relative;
+    display: grid;
+    gap: 14px;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -28px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    background: var(--bg);
+  }
+  .tl-item:first-child .tl-dot {
+    background: var(--accent);
+  }
+  @media (min-width: 1024px) {
+    .tl-item {
+      grid-template-columns: 300px minmax(0, 1fr);
+      column-gap: 48px;
+      align-items: start;
+    }
+    .tl-item > :not(.tl-head):not(.tl-dot) {
+      grid-column: 2;
+    }
+    .tl-head {
+      grid-row: 1 / span 4;
+    }
+  }
+  .tl-dates {
+    font-size: 0.75rem;
+  }
+  .tl-company {
+    margin-top: 6px;
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+  .tl-role {
+    margin-top: 4px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .tl-points {
+    display: grid;
+    gap: 8px;
+    max-width: 68ch;
+  }
+  .tl-points li {
+    position: relative;
+    padding-left: 18px;
+    color: var(--muted);
+  }
+  .tl-points li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+  .tl-more summary {
+    display: inline-flex;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .tl-more summary::-webkit-details-marker {
+    display: none;
+  }
+  .tl-more[open] summary {
+    margin-bottom: 8px;
+  }
+  .tl-more-close,
+  .tl-more[open] .tl-more-open {
+    display: none;
+  }
+  .tl-more[open] .tl-more-close {
+    display: inline;
+  }
+  .tl-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tl-case {
+    justify-self: start;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+</style>

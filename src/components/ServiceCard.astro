@@ -1,0 +1,74 @@
+---
+import { quoteNote, type Service } from '../data/services';
+import { getProject } from '../data/projects';
+
+interface Props {
+  service: Service;
+  index: number;
+  /** Show the included list and proof links (services page). */
+  full?: boolean;
+}
+const { service: s, index, full = false } = Astro.props;
+const proof = s.proof.map((slug) => getProject(slug)).filter((p) => p !== undefined);
+---
+
+<article class="scard card card-hover" id={s.slug}>
+  <p class="meta">{String(index + 1).padStart(2, '0')}</p>
+  <h3>{s.title}</h3>
+  <p class="muted">{s.outcome}</p>
+  <ul role="list" class="scard-incl" aria-label="What's included">
+    {s.included.map((i) => <li class="chip">{i}</li>)}
+  </ul>
+  {
+    full && proof.length > 0 && (
+      <p class="scard-proof">
+        <span class="meta">Proof</span>
+        {proof.map((p, i) => (
+          <>
+            {i > 0 && <span class="muted">·</span>}
+            <a class="link" href={`/work/${p.slug}`}>
+              {p.client === 'Personal project' ? p.name : p.client}
+            </a>
+          </>
+        ))}
+      </p>
+    )
+  }
+  <p class="meta scard-quote">{quoteNote}</p>
+</article>
+
+<style>
+  .scard {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    height: 100%;
+  }
+  .scard h3 {
+    margin-top: 4px;
+  }
+  .scard-incl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .scard-proof {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 8px;
+    font-size: 0.9375rem;
+  }
+  .scard-proof .meta {
+    font-size: 0.75rem;
+    margin-right: 4px;
+  }
+  .scard-quote {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.75rem;
+  }
+</style>

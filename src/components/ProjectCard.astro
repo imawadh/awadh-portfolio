@@ -1,0 +1,134 @@
+---
+import BrowserFrame from './BrowserFrame.astro';
+import { shots } from '../data/shots';
+import { categoryLabel, type Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  wide?: boolean;
+  eager?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { project: p, wide = false, eager = false, headingLevel = 'h3' } = Astro.props;
+const shot = p.hasShots ? shots[p.slug]?.find((s) => s.kind === 'desktop') : undefined;
+const Heading = headingLevel;
+const href = `/work/${p.slug}`;
+---
+
+<article class:list={['pcard card card-hover', { 'pcard-wide': wide }]}>
+  <div class="pcard-media">
+    <BrowserFrame
+      src={shot?.src}
+      alt={shot ? `${p.client} website, home screen` : undefined}
+      url={p.live}
+      label={`${p.client} · client work, screenshots coming`}
+      lines={[...p.story.results, ...(p.period ? [p.period] : [])]}
+      eager={eager}
+    />
+  </div>
+  <div class="pcard-body">
+    <p class="meta pcard-meta">
+      <span>{categoryLabel[p.category]}</span>
+      {p.country && <span aria-hidden="true">·</span>}
+      {p.country && <span>{p.country}</span>}
+    </p>
+    <Heading class="pcard-title">
+      <a href={href} class="pcard-link">{p.client === 'Personal project' ? p.name : p.client}</a>
+    </Heading>
+    <p class="pcard-outcome">{p.outcome}</p>
+    <ul role="list" class="pcard-stack" aria-label="Stack">
+      {p.stack.slice(0, 3).map((s) => <li class="chip">{s}</li>)}
+    </ul>
+    <p class="pcard-cta" aria-hidden="true">Case study <span>→</span></p>
+  </div>
+</article>
+
+<style>
+  .pcard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .pcard-media {
+    padding: 16px 16px 0;
+  }
+  .pcard-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 24px 24px;
+  }
+  .pcard-meta {
+    display: flex;
+    gap: 8px;
+    font-size: 0.75rem;
+  }
+  .pcard-title {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .pcard-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+  }
+  .pcard-link:focus-visible {
+    outline: none;
+  }
+  .pcard-link:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .pcard-outcome {
+    color: var(--muted);
+    max-width: 52ch;
+  }
+  .pcard-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .pcard-cta {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .pcard-cta span {
+    display: inline-block;
+    transition: transform 200ms var(--ease);
+  }
+  .pcard:hover .pcard-cta span {
+    transform: translateX(3px);
+  }
+
+  @media (min-width: 1024px) {
+    .pcard-wide {
+      flex-direction: row-reverse;
+    }
+    .pcard-wide .pcard-media {
+      flex: 1.35;
+      padding: 16px 16px 16px 0;
+      display: flex;
+      align-items: center;
+    }
+    .pcard-wide .pcard-media > :global(*) {
+      width: 100%;
+    }
+    .pcard-wide .pcard-body {
+      flex: 1;
+      padding: 32px;
+      justify-content: flex-end;
+    }
+    .pcard-wide .pcard-title {
+      font-size: 2.25rem;
+    }
+  }
+</style>

@@ -1,0 +1,64 @@
+---
+import { stats } from '../data/profile';
+---
+
+<section class="wrap section" aria-label="In numbers">
+  <dl class="stats">
+    {
+      stats.map((s, i) => (
+        <div class="stat" data-reveal style={`--i: ${i}`}>
+          <dt class="meta">{s.label}</dt>
+          <dd class="stat-value">{s.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--border);
+  }
+  @media (min-width: 1024px) {
+    .stats {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 24px 20px 24px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .stat:last-child {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 1024px) {
+    .stat {
+      border-bottom: 0;
+      padding-right: 24px;
+    }
+    .stat + .stat {
+      padding-left: 24px;
+      border-left: 1px solid var(--border);
+    }
+    .stat:last-child {
+      grid-column: auto;
+    }
+  }
+  .stat dt {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    max-width: 24ch;
+  }
+  .stat-value {
+    font-family: var(--font-serif);
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

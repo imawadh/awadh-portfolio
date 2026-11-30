@@ -1,0 +1,70 @@
+---
+import { process } from '../data/services';
+---
+
+<ol class="steps" aria-label="How I work">
+  {
+    process.map((p, i) => (
+      <li class="step" data-reveal style={`--i: ${i}`}>
+        <span class="meta step-n">{p.step}</span>
+        <span class="step-title">{p.title}</span>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .steps {
+    display: grid;
+    gap: 12px;
+    list-style: none;
+  }
+  @media (min-width: 768px) {
+    .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+  }
+  .step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 24px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  @media (min-width: 768px) {
+    .step {
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+    .step + .step {
+      border-left: 1px solid var(--border);
+    }
+    .step:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -9px;
+      top: 18px;
+      z-index: 1;
+      padding: 0 2px;
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 0.875rem;
+    }
+  }
+  .step-n {
+    color: var(--accent);
+  }
+  .step-title {
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+</style>

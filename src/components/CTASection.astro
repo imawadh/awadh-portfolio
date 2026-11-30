@@ -1,0 +1,70 @@
+---
+import Button from './Button.astro';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = 'Have a project or a role in mind?',
+  text = `Tell me what you're building. I reply within a day.`,
+} = Astro.props;
+---
+
+<section class="wrap section" aria-labelledby="cta-title">
+  <div class="cta card" data-reveal>
+    <div>
+      <h2 id="cta-title">{title}</h2>
+      <p class="lede cta-text">{text}</p>
+    </div>
+    <div class="cta-actions">
+      <Button href="/contact?type=freelance" data-track="hire_me_click">Start a project →</Button>
+      <Button href="/contact?type=internship" variant="secondary" data-track="hire_me_click">Hiring an intern?</Button>
+      <a class="link cta-mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: 32px;
+    padding: clamp(28px, 5vw, 56px);
+    background:
+      radial-gradient(70% 90% at 100% 0%, var(--hero-glow), transparent 70%),
+      var(--surface);
+  }
+  @media (min-width: 1024px) {
+    .cta {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      align-items: end;
+    }
+  }
+  .cta-text {
+    margin-top: 16px;
+  }
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  @media (min-width: 1024px) {
+    .cta-actions {
+      justify-content: flex-end;
+    }
+  }
+  .cta-mail {
+    flex-basis: 100%;
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 1024px) {
+    .cta-mail {
+      text-align: right;
+    }
+  }
+</style>

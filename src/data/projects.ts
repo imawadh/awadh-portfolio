@@ -156,7 +156,7 @@ export const projects: Project[] = [
     tags: ['Next.js', 'React', 'Express', 'MongoDB', 'Mongoose', 'JWT'],
     status: 'live',
     featured: true,
-    caseStudy: '/projects/prescripto',
+    caseStudy: '/work/prescripto',
   },
   {
     slug: 'evaa',
@@ -190,7 +190,7 @@ export const projects: Project[] = [
     tags: ['Next.js', 'React', 'Tailwind CSS', 'Responsive Design', 'Vercel'],
     status: 'live',
     featured: true,
-    caseStudy: '/projects/evaa',
+    caseStudy: '/work/evaa',
   },
   {
     slug: 'kaika-ai',
@@ -259,7 +259,7 @@ export const projects: Project[] = [
     tags: ['Next.js', 'React', 'Express', 'MongoDB', 'Socket.io', 'Razorpay'],
     status: 'live',
     featured: true,
-    caseStudy: '/projects/prsnn',
+    caseStudy: '/work/prsnn',
   },
   {
     slug: 'axiora-learning',
@@ -293,7 +293,7 @@ export const projects: Project[] = [
     tags: ['Next.js', 'TypeScript', 'NestJS', 'Prisma', 'PostgreSQL', 'Tailwind CSS'],
     status: 'live',
     featured: false,
-    caseStudy: '/projects/axiora-learning',
+    caseStudy: '/work/axiora-learning',
   },
   {
     slug: 'srs-classes',
@@ -329,7 +329,7 @@ export const projects: Project[] = [
     tags: ['Next.js', 'React', 'Tailwind CSS', 'Framer Motion', 'Mongoose', 'MongoDB'],
     status: 'live',
     featured: false,
-    caseStudy: '/projects/srs-classes',
+    caseStudy: '/work/srs-classes',
   },
   {
     slug: 'cryptofolio',
@@ -364,7 +364,7 @@ export const projects: Project[] = [
     tags: ['Next.js 14', 'React 18', 'Express', 'MongoDB', 'JWT', 'CoinGecko API'],
     status: 'live',
     featured: true,
-    caseStudy: '/projects/cryptofolio',
+    caseStudy: '/work/cryptofolio',
   },
 ];
 
@@ -383,3 +383,9 @@ export const personalProjects = legacyProjects.filter((p) => p.type === 'persona
 export const freelanceProjects = legacyProjects.filter((p) => p.type === 'freelance');
 /** @deprecated use homeProjects */
 export const featuredProjects = legacyProjects.filter((p) => p.featured);
+
+export const categoryLabel: Record<ProjectCategory, string> = {
+  client: 'Client work',
+  freelance: 'Freelance',
+  personal: 'Personal',
+};

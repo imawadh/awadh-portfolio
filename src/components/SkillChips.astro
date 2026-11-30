@@ -1,0 +1,81 @@
+---
+import { topSkills, skillGroups, currentlyLearning } from '../data/skills';
+import Badge from './Badge.astro';
+
+interface Props {
+  /** Only the top 5 (homepage). */
+  topOnly?: boolean;
+}
+const { topOnly = false } = Astro.props;
+---
+
+<div class="skills">
+  <ul role="list" class="top" aria-label="Core stack">
+    {topSkills.map((s) => <li class="top-chip">{s}</li>)}
+  </ul>
+  {
+    !topOnly && (
+      <dl class="groups">
+        {skillGroups.map((g) => (
+          <div class="group">
+            <dt class="meta">{g.title}</dt>
+            <dd>
+              <ul role="list" class="chips">
+                {g.items.map((i) => (
+                  <li class="chip">{i}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+        <div class="group">
+          <dt class="meta">Currently learning</dt>
+          <dd>
+            <Badge tone="progress">{currentlyLearning}</Badge>
+          </dd>
+        </div>
+      </dl>
+    )
+  }
+</div>
+
+<style>
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .top-chip {
+    padding: 8px 16px;
+    border: 1px solid var(--accent-soft);
+    border-radius: 999px;
+    background: var(--surface);
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+  .groups {
+    display: grid;
+    margin-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .group {
+    display: grid;
+    gap: 10px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  @media (min-width: 768px) {
+    .group {
+      grid-template-columns: 200px 1fr;
+      align-items: baseline;
+    }
+  }
+  .group dt {
+    font-size: 0.75rem;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+</style>

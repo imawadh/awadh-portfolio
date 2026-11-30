@@ -1,0 +1,56 @@
+---
+import { shippedFor } from '../data/profile';
+---
+
+<section class="proof" aria-label="Companies I have shipped for">
+  <div class="wrap proof-inner" data-reveal>
+    <p class="meta">Shipped for</p>
+    <ul role="list" class="proof-list">
+      {
+        shippedFor.map((c) => (
+          <li>
+            <span class="proof-name">{c.name}</span>
+            {c.country && <span class="meta proof-country">{c.country}</span>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .proof {
+    border-block: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .proof-inner {
+    display: grid;
+    gap: 16px;
+    padding-block: 24px;
+  }
+  @media (min-width: 1024px) {
+    .proof-inner {
+      grid-template-columns: 140px 1fr;
+      align-items: center;
+    }
+  }
+  .proof-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+  }
+  .proof-list li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .proof-name {
+    font-family: var(--font-serif);
+    font-size: 1.375rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .proof-country {
+    font-size: 0.6875rem;
+  }
+</style>
