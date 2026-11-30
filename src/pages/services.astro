@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import CTASection from '../components/CTASection.astro';
+import Button from '../components/Button.astro';
+import { services, faq } from '../data/services';
+import { site, profile } from '../data/profile';
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: `${profile.name}, freelance full-stack engineer`,
+  url: `${site.url}/services`,
+  description:
+    'Freelance Next.js developer in India: business websites, WordPress and Webflow to Next.js migrations, booking and CRM systems, MVPs, SEO and analytics.',
+  provider: { '@id': `${site.url}/#person` },
+  areaServed: ['India', 'Worldwide'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
+  email: profile.email,
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Services',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.title, description: s.outcome },
+    })),
+  },
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<BaseLayout
+  title="Services"
+  description="Hire a freelance Next.js developer in India: business sites, WordPress to Next.js migrations that keep rankings, booking and CRM systems, MVPs, SEO and analytics."
+  ogImage="/og/services.png"
+  jsonLd={[serviceSchema, faqSchema]}
+  breadcrumbs={[{ name: 'Services', path: '/services' }]}
+>
+  <PageHeader
+    eyebrow="Services"
+    title="Websites and web apps that ship, and keep working."
+    lede="I'm a freelance Next.js developer based in India, working with founders and small businesses anywhere. Pick what you need, or tell me the problem and I'll scope it."
+  >
+    <div class="head-cta" data-reveal style="--i: 3">
+      <Button href="/contact?type=freelance" data-track="hire_me_click">Start a project →</Button>
+      <Button href="/work" variant="secondary">See the work</Button>
+    </div>
+  </PageHeader>
+
+  <section class="wrap section" aria-labelledby="svc-title">
+    <h2 id="svc-title" class="sr-only">What I offer</h2>
+    <ul class="svc-grid" role="list">
+      {
+        services.map((s, i) => (
+          <li data-reveal style={`--i: ${i % 3}`}>
+            <ServiceCard service={s} index={i} full />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap section" aria-labelledby="process-title">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="meta">Process</span>
+        <h2 id="process-title">How I work</h2>
+      </div>
+      <p class="muted head-note">A fixed quote before the build, and a demo every week during it.</p>
+    </div>
+    <ProcessSteps />
+  </section>
+
+  <section class="wrap section" aria-labelledby="faq-title">
+    <div class="faq-grid">
+      <div data-reveal>
+        <span class="meta">FAQ</span>
+        <h2 id="faq-title">Questions clients ask</h2>
+      </div>
+      <div class="faq">
+        {
+          faq.map((f, i) => (
+            <details class="faq-item" data-reveal style={`--i: ${i}`} open={i === 0}>
+              <summary>
+                <span>{f.q}</span>
+                <span class="faq-icon" aria-hidden="true" />
+              </summary>
+              <p class="muted">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTASection title="Tell me what you need built." />
+</BaseLayout>
+
+<style>
+  .head-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .svc-grid {
+    display: grid;
+    gap: 16px;
+  }
+  .svc-grid > li {
+    display: flex;
+  }
+  .svc-grid > li > :global(*) {
+    width: 100%;
+  }
+  @media (min-width: 768px) {
+    .svc-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .svc-grid > li:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1024px) {
+    .svc-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .svc-grid > li {
+      grid-column: span 2;
+    }
+    .svc-grid > li:nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+    .svc-grid > li:last-child {
+      grid-column: span 2;
+    }
+  }
+  .head-note {
+    max-width: 40ch;
+  }
+  .faq-grid {
+    display: grid;
+    gap: 32px;
+  }
+  @media (min-width: 1024px) {
+    .faq-grid {
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 48px;
+    }
+  }
+  .faq-grid h2 {
+    margin-top: 12px;
+  }
+  .faq {
+    border-top: 1px solid var(--border);
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    font-size: 1.0625rem;
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-icon {
+    position: relative;
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+  .faq-icon::before,
+  .faq-icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 14px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    transition: transform 200ms var(--ease);
+  }
+  .faq-icon::after {
+    transform: rotate(90deg);
+  }
+  .faq-item[open] .faq-icon::after {
+    transform: rotate(0);
+  }
+  .faq-item p {
+    padding-bottom: 20px;
+    max-width: 68ch;
+  }
+</style>

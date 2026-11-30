@@ -58,3 +58,30 @@ export const process: { step: string; title: string }[] = [
   { step: '03', title: 'Build with weekly demos' },
   { step: '04', title: 'Launch and handover' },
 ];
+
+/**
+ * FAQ for the services page. Answers only restate facts from REDESIGN.md
+ * (services, process, availability, past work). TODO(Awadh): review the wording.
+ */
+export const faq: { q: string; a: string }[] = [
+  {
+    q: 'Do you work with clients outside India?',
+    a: "Yes. I work remote across time zones and have shipped for companies in India, Japan (Kaika AI) and Singapore (EVAA Enterprises).",
+  },
+  {
+    q: 'How do you price a project?',
+    a: 'After a short call I scope the work and send a fixed quote, so you know the cost before anything is built. Every service starts with "contact for a quote".',
+  },
+  {
+    q: 'Will moving from WordPress or Webflow to Next.js hurt my search rankings?',
+    a: "Not if it is planned. I build redirect maps, schema and sitemaps as part of the migration. At Cadabam's Group I moved thousands of pages to Next.js with redirects that kept search rankings.",
+  },
+  {
+    q: 'How will I know how the build is going?',
+    a: 'You get a demo every week, so you see working software throughout, not just at the end.',
+  },
+  {
+    q: 'Can you work with my existing stack?',
+    a: 'Most likely. I work across Next.js and React, Node.js, Express and NestJS, PostgreSQL and MongoDB, and deploy to AWS or Vercel.',
+  },
+];

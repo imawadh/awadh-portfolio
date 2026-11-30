@@ -1,332 +1,227 @@
 ---
-import PageLayout from '../../layouts/PageLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SkillChips from '../../components/SkillChips.astro';
+import CredentialCard from '../../components/CredentialCard.astro';
+import CTASection from '../../components/CTASection.astro';
+import Badge from '../../components/Badge.astro';
+import { profile, about, stats, socials } from '../../data/profile';
+import { credentials } from '../../data/credentials';
+import { currentlyLearning } from '../../data/skills';
+import { education } from '../../data/experience';
 
-const facts = [
-  { key: 'Stack', value: 'Next.js · React · NestJS · Node · Express · PostgreSQL · MongoDB' },
-  { key: 'Currently', value: 'Open to internships & freelance work' },
-  { key: 'Building', value: 'First mobile app — Android & iOS, releasing soon' },
-  { key: 'Recently', value: 'Full Stack Developer Intern @ IAVerse (Remote)' },
-  { key: 'Education', value: 'BS Data Science, IIT Madras · CGPA 8.27' },
-  { key: 'Algorithms', value: '1,000+ DSA problems · LeetCode & Codeforces' },
-];
-
-const principles = [
-  {
-    title: 'Ship end-to-end',
-    shot: { src: '/work/prsnn/d1.webp', alt: 'Prsnn', name: 'Prsnn' },
-    body: 'I work across the whole stack — UI, API, database, deployment — so a feature is done when it is live and working, not when the PR merges.',
-  },
-  {
-    title: 'Build for scale',
-    shot: { src: '/work/axiora-learning/d1.webp', alt: 'Axiora Learning', name: 'Axiora Learning' },
-    body: 'Scalable architecture, clean component systems, and API security are decisions I make early, not patches I add when something breaks.',
-  },
-  {
-    title: 'Mind the invisible',
-    shot: { src: '/work/prescripto/d1.webp', alt: 'Prescripto', name: 'Prescripto' },
-    body: 'Analytics, error monitoring, and performance budgets matter as much as the visible UI — they are how you actually know a product works.',
-  },
-];
-
-const quickNav = [
-  { label: 'Experience', href: '/experience' },
-  { label: 'Work', href: '/projects' },
-  { label: 'Skills', href: '/skills' },
-  { label: 'Contact', href: '/contact' },
-];
+const practice = stats.filter((s) => /commits|DSA/.test(s.label));
 ---
 
-<PageLayout
-  title="About — Awadh Kishor Singh"
-  description="About Awadh Kishor Singh — Full Stack AI Developer in Bengaluru and Data Science undergraduate at IIT Madras, building production-ready web applications end-to-end, with applied ML experience and a first mobile app in progress."
+<BaseLayout
+  title="About"
+  description="About Awadh Kishor Singh: full-stack developer in Bengaluru and IIT Madras student. Skills in Next.js, Node.js, AWS and PostgreSQL, applied ML, and certifications."
+  ogImage="/og/about.png"
+  breadcrumbs={[{ name: 'About', path: '/about' }]}
 >
-  <!-- ───────────── LEAD + BIO: text beside the portrait ───────────── -->
-  <section class="wrap lead-sec" aria-labelledby="about-title">
-    <h1 id="about-title" class="page-title is-long reveal reveal-1">The person behind the commits</h1>
-    <div class="grid-12 bio-grid mt-8">
-      <div class="bio-text">
-        <p class="page-lede reveal reveal-2 mt-8 max-w-[34ch]">
-          Full Stack AI Developer based in Bengaluru — building web apps that hold up with real users,
-          real traffic, and real deadlines.
-        </p>
+  <PageHeader eyebrow="About" title="Hi, I'm Awadh." />
 
-        <div class="bio-copy reveal reveal-3">
-          <p>
-            I&rsquo;m a Full Stack AI Developer and a Data Science undergraduate at IIT Madras. I
-            design, build, and ship production-ready web applications — most recently as a Full Stack
-            Developer Intern at IAVerse.
-          </p>
-          <p>
-            My recent work spans a 1,200+ page WordPress-to-Next.js migration at IAVerse, a workforce
-            alignment platform at KaiKa AI where I also trained the machine learning model behind its
-            scoring engine, a freelance ed-tech platform serving 1,500+ daily active users, and a
-            peer-to-peer marketplace live across four Indian cities. I work the whole stack: React and
-            Next.js on the front, Node.js and Express REST APIs on the back, MongoDB and PostgreSQL for
-            data, deployed on Vercel, Render, and AWS.
-          </p>
-          <p>
-            I care about the parts users never see — product analytics with Mixpanel and PostHog, error
-            monitoring with Sentry, API security, and architecture that scales. Alongside building,
-            I&rsquo;ve solved 1,000+ Data Structures &amp; Algorithms problems on LeetCode and
-            Codeforces, with a focus on Trees, Graphs, and Dynamic Programming.
-          </p>
-          <p>
-            Right now I&rsquo;m extending that into mobile — learning Android and iOS development, with
-            a first app in progress and a release planned soon. I&rsquo;m open to software
-            engineering, full-stack and AI/ML roles, and to internship and freelance opportunities.
-          </p>
-        </div>
-
-        <dl class="facts" data-rise>
-          {
-            facts.map((f) => (
-              <div>
-                <dt class="small muted">{f.key}</dt>
-                <dd class="small mt-1">{f.value}</dd>
-              </div>
-            ))
-          }
+  <section class="wrap section story-sec" aria-label="Story">
+    <div class="story">
+      <div class="story-copy">
+        {about.long.map((p, i) => <p class={i === 0 ? 'story-lead' : ''} data-reveal style={`--i: ${i}`}>{p}</p>)}
+        <p data-reveal>{about.ai}</p>
+        <p data-reveal>{about.study}</p>
+      </div>
+      <aside class="story-side" data-reveal>
+        {
+          profile.headshot && (
+            <img
+              class="photo"
+              src={profile.headshot}
+              alt={`Portrait of ${profile.name}`}
+              width="400"
+              height="400"
+              loading="eager"
+              decoding="async"
+            />
+          )
+        }
+        <dl class="facts card">
+          <div><dt class="meta">Based</dt><dd>{profile.location} · {profile.locationNote.toLowerCase()}</dd></div>
+          <div><dt class="meta">Study</dt><dd>{education[0].degree}, IIT Madras · {education[0].grade}</dd></div>
+          <div><dt class="meta">Status</dt><dd><Badge tone="live">Available</Badge></dd></div>
+          <div>
+            <dt class="meta">Find me</dt>
+            <dd class="facts-links">
+              {socials.filter((s) => s.icon !== 'mail').map((s) => (
+                <a class="link" href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>
+              ))}
+            </dd>
+          </div>
         </dl>
-      </div>
-
-      <figure class="portrait reveal reveal-2">
-        <img
-          src="https://awadh-portfolio-website.s3.ap-south-1.amazonaws.com/images/sitting-image.webp"
-          alt="Awadh Kishor Singh"
-          loading="eager"
-          width="800"
-          height="1000"
-        />
-        <figcaption class="small mt-3 inline-flex items-center gap-2.5">
-          <span>Awadh Kishor Singh</span>
-          <span class="inline-flex items-center gap-2"><span class="pulse"></span>Open</span>
-        </figcaption>
-      </figure>
+      </aside>
     </div>
   </section>
 
-  <!-- ───────────── HOW I WORK: three habits stepping down the grid ───────────── -->
-  <section class="habits section" aria-labelledby="habits-title">
-    <div class="wrap">
-      <div class="habits-head">
-        <h2 id="habits-title" data-rise>How I work</h2>
-      </div>
-
-      <div class="ladder">
-        {
-          principles.map((p, i) => (
-            <div class={`step ${i % 2 ? 'step-flip' : ''}`}>
-              <figure class="step-shot" data-rise>
-                <img src={p.shot.src} alt={p.shot.alt} width="1440" height="900" loading="lazy" decoding="async" />
-                <figcaption class="small muted mt-2">{p.shot.name}</figcaption>
-              </figure>
-              <h3 class="step-title" data-rise style="--i: 1">{p.title}</h3>
-              <p class="step-body" data-rise style="--i: 2">{p.body}</p>
-            </div>
-          ))
-        }
+  <section class="wrap section" id="skills" aria-labelledby="skills-title">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="meta">Skills</span>
+        <h2 id="skills-title">What I work with</h2>
       </div>
     </div>
+    <div data-reveal><SkillChips /></div>
   </section>
 
-  <!-- ───────────── KEEP READING: two-ended rows ───────────── -->
-  <section class="wrap section grid-12 more">
-    <div class="more-head">
-      <img
-        class="more-photo"
-        src="https://awadh-portfolio-website.s3.ap-south-1.amazonaws.com/images/awadh-about.webp"
-        alt="Portrait of Awadh Kishor Singh"
-        width="320"
-        height="320"
-        loading="lazy"
-        data-rise
-        style="--i: 2"
-      />
+  <section class="wrap section" aria-labelledby="practice-title">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="meta">Practice</span>
+        <h2 id="practice-title">Habits behind the work</h2>
+      </div>
     </div>
-    <nav aria-label="Quick nav" class="more-list" data-rise style="--i: 2">
-      <ul>
-        {
-          quickNav.map((n) => (
-            <li>
-              <a href={n.href} class="more-row">
-                <span class="more-label lead">{n.label}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+    <dl class="practice">
+      {
+        practice.map((s, i) => (
+          <div class="card" data-reveal style={`--i: ${i}`}>
+            <dt class="meta">{s.label}</dt>
+            <dd class="p-value">{s.value}</dd>
+          </div>
+        ))
+      }
+      <div class="card" data-reveal style="--i: 2">
+        <dt class="meta">Currently learning</dt>
+        <dd class="p-learn">{currentlyLearning}</dd>
+      </div>
+    </dl>
   </section>
-</PageLayout>
+
+  <section class="wrap section" id="credentials" aria-labelledby="cred-title">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="meta">Credentials</span>
+        <h2 id="cred-title">Certifications</h2>
+      </div>
+    </div>
+    <ul class="creds" role="list">
+      {
+        credentials.map((c, i) => (
+          <li data-reveal style={`--i: ${i}`}>
+            <CredentialCard credential={c} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <CTASection />
+</BaseLayout>
 
 <style>
-  .section {
-    margin-top: var(--section-gap);
+  .story-sec {
+    padding-top: 40px;
   }
-
-  /* ── LEAD + BIO ── */
-  .lead-sec {
-    padding-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+  .story {
+    display: grid;
+    gap: 40px;
   }
-  .bio-grid {
-    row-gap: 3rem;
-    align-items: start;
+  @media (min-width: 1024px) {
+    .story {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: 64px;
+    }
   }
-  .bio-text {
-    grid-column: 1 / span 7;
+  .story-copy {
+    display: grid;
+    gap: 20px;
+    max-width: 68ch;
   }
-  .bio-text .page-title {
-    margin-left: -0.04em;
+  .story-copy p {
+    color: var(--muted);
   }
-  .bio-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    max-width: 62ch;
-    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  .story-copy .story-lead {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .story-side {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+  }
+  .photo {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid var(--border);
   }
   .facts {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem 20px;
-    max-width: 62ch;
-    margin-top: 3rem;
+    padding: 4px 20px;
   }
-  .portrait {
-    grid-column: 8 / span 5;
-    position: sticky;
-    top: 6rem;
+  .facts > div {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--border);
   }
-  .portrait img {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    background: var(--surface);
+  .facts > div:last-child {
+    border-bottom: 0;
   }
-
-  /* ── HOW I WORK ── */
-  .habits {
-    background: var(--surface);
-    padding-top: calc(var(--section-gap) / 2);
-    padding-bottom: calc(var(--section-gap) / 2);
+  .facts dt {
+    font-size: 0.75rem;
+    padding-top: 3px;
   }
-  .habits-head {
+  .facts dd {
+    font-size: 0.9375rem;
+  }
+  .facts-links {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem 3rem;
+    gap: 4px 14px;
   }
-  .ladder {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(2.5rem, 2rem + 2vw, 4rem);
-    margin-top: clamp(3rem, 2rem + 3vw, 5rem);
-  }
-  /* Each habit: its screen on one side, title and text on the other,
-     the sides swapping from row to row. */
-  .step {
+  .practice {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: auto 1fr;
-    column-gap: 20px;
-    row-gap: 1rem;
-    align-items: start;
+    gap: 16px;
   }
-  .step-shot {
-    grid-column: 1 / span 4;
-    grid-row: 1 / span 2;
+  @media (min-width: 768px) {
+    .practice {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
-  .step-shot img {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top;
-    background: var(--bg);
-  }
-  .step-title {
-    grid-column: 6 / span 6;
-  }
-  .step-body {
-    grid-column: 6 / span 6;
-    max-width: 52ch;
-  }
-  .step-flip .step-shot {
-    grid-column: 9 / span 4;
-  }
-  .step-flip .step-title,
-  .step-flip .step-body {
-    grid-column: 2 / span 6;
-  }
-
-  /* ── KEEP READING ── */
-  .more {
-    align-items: start;
-    row-gap: 2.5rem;
-  }
-  .more-head {
-    grid-column: 1 / span 5;
-  }
-  .more-photo {
-    width: 120px;
-    aspect-ratio: 1;
-    object-fit: cover;
-    object-position: center 20%;
-    margin-top: 2rem;
-  }
-  .more-list {
-    grid-column: 7 / span 6;
-  }
-  .more-row {
+  .practice > div {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1.5rem;
-    min-height: 56px;
-    padding: 8px 0;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 24px;
   }
-  .more-label {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-    text-decoration-color: var(--muted);
-    transition:
-      color 0.2s ease,
-      text-decoration-color 0.2s ease;
+  .p-value {
+    font-family: var(--font-serif);
+    font-size: clamp(2.25rem, 4vw, 3rem);
+    line-height: 1;
   }
-  .more-row:hover .more-label {
-    color: var(--accent);
-    text-decoration-color: currentColor;
+  .p-learn {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    line-height: 1.2;
   }
-
-  /* ── TABLET AND PHONE ── */
-  @media (max-width: 899px) {
-    .facts {
+  .practice dt {
+    font-size: 0.75rem;
+  }
+  .creds {
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 768px) {
+    .creds {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .more-head,
-    .more-list {
-      grid-column: 1 / -1;
-    }
   }
-  @media (max-width: 639px) {
-    .step-shot,
-    .step-title,
-    .step-body,
-    .step-flip .step-shot,
-    .step-flip .step-title,
-    .step-flip .step-body {
-      grid-column: 1 / -1;
-      grid-row: auto;
-    }
+  .creds > li {
+    display: flex;
   }
-  @media (max-width: 639px) {
-    .bio-text,
-    .portrait {
-      grid-column: 1 / -1;
-    }
-    .portrait {
-      position: static;
-    }
+  .creds > li > :global(*) {
+    width: 100%;
   }
 </style>
