@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
-Sitemap: https://awadh.tech/sitemap-index.xml
+
+Sitemap: https://www.awadh.tech/sitemap-index.xml
+# Summary for AI search engines: https://www.awadh.tech/llms.txt

@@ -30,7 +30,8 @@ const { title, description, ogImage = '/og/home.png', jsonLd = [], breadcrumbs, 
 const fullTitle = title
   ? `${title} · ${profile.name}, ${profile.title}`
   : `${profile.name} · ${profile.titleLong}`;
-const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+// Pages are served as directories, so canonical URLs end in a slash (matching the sitemap).
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonical = new URL(path, site.url).href;
 const image = new URL(ogImage, site.url).href;
 
@@ -66,7 +67,7 @@ const crumbs = breadcrumbs && {
     '@type': 'ListItem',
     position: i + 1,
     name: c.name,
-    item: new URL(c.path, site.url).href,
+    item: new URL(c.path.endsWith('/') ? c.path : `${c.path}/`, site.url).href,
   })),
 };
 

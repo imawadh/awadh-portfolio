@@ -1,0 +1,10 @@
+[
+  { "source": "/projects", "target": "/work", "status": "301", "condition": null },
+  { "source": "/projects/", "target": "/work", "status": "301", "condition": null },
+  { "source": "/projects/<slug>", "target": "/work/<slug>", "status": "301", "condition": null },
+  { "source": "/skills", "target": "/about#skills", "status": "301", "condition": null },
+  { "source": "/certifications", "target": "/about#credentials", "status": "301", "condition": null },
+  { "source": "/My-Resume.pdf", "target": "/resume.pdf", "status": "301", "condition": null },
+  { "source": "https://awadh.tech", "target": "https://www.awadh.tech", "status": "301", "condition": null },
+  { "source": "/<*>", "target": "/404.html", "status": "404-200", "condition": null }
+]

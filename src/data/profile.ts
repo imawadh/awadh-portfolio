@@ -24,8 +24,8 @@ export const profile = {
   /** Shown on the contact page only. Keep it out of JSON-LD and other pages. */
   phone: { display: '+91 79850 00241', href: 'tel:+917985000241' },
   availability: 'Open to freelance projects and paid full-stack internships (remote or Bengaluru)',
-  /** Résumé PDF. REDESIGN.md wants /resume.pdf; the file is still /My-Resume.pdf until Phase 6. */
-  resumeUrl: '/My-Resume.pdf',
+  /** Résumé PDF in public/. TODO(Awadh): replace public/resume.pdf with your updated résumé. */
+  resumeUrl: '/resume.pdf',
   /** Portrait already hosted for the old site. TODO(Awadh): swap in a new professional headshot if you have one. */
   headshot: 'https://awadh-portfolio-website.s3.ap-south-1.amazonaws.com/images/awadh-about.webp',
 } as const;
