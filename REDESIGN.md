@@ -60,7 +60,7 @@ Change the role title from "Full Stack AI Developer" to **"Full-Stack Engineer"*
 | GitHub | https://github.com/imawadh |
 | X | https://x.com/im_awadh_ |
 | Instagram | https://www.instagram.com/im_awadh_/ |
-| Education | BS in Data Science & Applications, IIT Madras. CGPA 8.33. End date 2028. |
+| Education | BS in Data Science & Applications, IIT Madras. CGPA 8.27. End date 2028. |
 | School | Intermediate, Central Hindu Boys' School (BHU), Varanasi, Apr 2021 to Jun 2023 |
 | Availability | Open to freelance projects and paid full-stack internships (remote or Bengaluru) |
 
