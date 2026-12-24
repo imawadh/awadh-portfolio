@@ -65,7 +65,7 @@ export const jobs: Job[] = [
     end: 'Aug 2026',
     location: 'Remote',
     highlights: [
-      "Migrated Cadabams Hospitals' 1,200+ page web ecosystem (cadabamshospitals.com, cadabams.org, mindtalk.in and more) from WordPress to Next.js, rebuilding content architecture, routing and UI with zero data loss.",
+      "Migrated Cadabams Hospitals' 1,600+ page web ecosystem (cadabamshospitals.com, cadabams.org, mindtalk.in and more) from WordPress to Next.js, rebuilding content architecture, routing and UI with zero data loss.",
       'Built a doctor-patient booking and management module with REST APIs (NestJS): scheduling, patient records, provider workflows.',
       'Instrumented Mixpanel and Sentry with step-level error tracking, fixing 5 to 6 recurring production issues.',
       'Led SEO, GEO and AEO work, raising organic traffic 5 to 6%.',

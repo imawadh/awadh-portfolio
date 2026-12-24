@@ -68,7 +68,7 @@ Change the role title from "Full Stack AI Developer" to **"Full-Stack Engineer"*
 
 - **Eyebrow:** Available for freelance and paid internships · Remote
 - **H1:** I build production web apps, end to end.
-- **Sub:** Full-stack engineer (Next.js, Node.js, AWS). I've shipped booking systems, CRM pipelines and 1,200+ page migrations for startups in India, Japan and Singapore.
+- **Sub:** Full-stack engineer (Next.js, Node.js, AWS). I've shipped booking systems, CRM pipelines and 1,600+ page migrations for startups in India, Japan and Singapore.
 - **Primary CTA:** Start a project → `/contact?type=freelance`
 - **Secondary CTA:** Hiring an intern? → `/contact?type=internship`
 - **Tertiary link:** Résumé (PDF)
@@ -78,7 +78,7 @@ Change the role title from "Full Stack AI Developer" to **"Full-Stack Engineer"*
 
 | Value | Label |
 |---|---|
-| 1,200+ | pages migrated from WordPress to Next.js |
+| 1,600+ | pages migrated from WordPress to Next.js |
 | 3 | countries shipped to (India, Japan, Singapore) |
 | 1,500+ | daily users on SRS Classes app |
 | 2,100+ | GitHub commits |
@@ -97,7 +97,7 @@ Change the role title from "Full Stack AI Developer" to **"Full-Stack Engineer"*
 - Stack: Next.js, React, TypeScript, AWS (Amplify, CloudFront), PostgreSQL, Clerk, GitHub Actions, technical SEO, CRM integration.
 
 **Full Stack Engineer Intern, IAVerse** · **CONFIRM: Mar 2026 (LinkedIn) vs Feb 2026 (site)** to Aug 2026 · Remote
-- Migrated Cadabams Hospitals' 1,200+ page web ecosystem (cadabamshospitals.com, cadabams.org, mindtalk.in and more) from WordPress to Next.js, rebuilding content architecture, routing and UI with zero data loss.
+- Migrated Cadabams Hospitals' 1,600+ page web ecosystem (cadabamshospitals.com, cadabams.org, mindtalk.in and more) from WordPress to Next.js, rebuilding content architecture, routing and UI with zero data loss.
 - Built a doctor-patient booking and management module with REST APIs (NestJS): scheduling, patient records, provider workflows.
 - Instrumented Mixpanel and Sentry with step-level error tracking, fixing 5 to 6 recurring production issues.
 - Led SEO, GEO and AEO work, raising organic traffic 5 to 6%.

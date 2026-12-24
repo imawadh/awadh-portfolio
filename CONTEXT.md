@@ -75,7 +75,7 @@ Intermediate (Higher Secondary Education)
 
 ### Full Stack Developer Intern
 **IAVerse** (Remote) · *Feb 2026 – Aug 2026*
-- Migrated a 1,200+ page WordPress site to Next.js, rebuilding content architecture, routing, and UI components without data loss.
+- Migrated a 1,600+ page WordPress site to Next.js, rebuilding content architecture, routing, and UI components without data loss.
 - Instrumented Mixpanel and Sentry, using step-level error tracking to resolve 5–6 recurring production issues.
 - Developed a doctor-patient booking and management module with supporting REST APIs, handling appointment scheduling, patient records, and provider workflows.
 - Led SEO, GEO (Generative Engine Optimization), and AEO (Answer Engine Optimization) efforts, increasing organic traffic by 5–6%.

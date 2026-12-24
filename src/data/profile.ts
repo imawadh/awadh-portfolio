@@ -47,7 +47,7 @@ export const socials: Social[] = [
 export const hero = {
   eyebrow: 'Available for freelance and paid internships · Remote',
   h1: 'I build production web apps, end to end.',
-  sub: "Full-stack engineer (Next.js, Node.js, AWS). I've shipped booking systems, CRM pipelines and 1,200+ page migrations for startups in India, Japan and Singapore.",
+  sub: "Full-stack engineer (Next.js, Node.js, AWS). I've shipped booking systems, CRM pipelines and 1,600+ page migrations for startups in India, Japan and Singapore.",
   primaryCta: { label: 'Start a project', href: '/contact?type=freelance' },
   secondaryCta: { label: 'Hiring an intern?', href: '/contact?type=internship' },
   tertiaryLink: { label: 'Résumé (PDF)', href: profile.resumeUrl },
@@ -67,7 +67,7 @@ export const proofGroups: { label: string; names: { name: string; country?: stri
 
 /** Only these stats. Every one is verifiable (REDESIGN.md 2.3). */
 export const stats: { value: string; label: string }[] = [
-  { value: '1,200+', label: 'pages migrated from WordPress to Next.js' },
+  { value: '1,600+', label: 'pages migrated from WordPress to Next.js' },
   { value: '3', label: 'countries shipped to (India, Japan, Singapore)' },
   { value: '1,500+', label: 'daily users on SRS Classes app' },
   { value: '2,100+', label: 'GitHub commits' },
@@ -83,7 +83,7 @@ export const about = {
     "I'm studying for a BS in Data Science & Applications at IIT Madras (CGPA 8.33), and I'm learning Android and iOS, with my first app in development.",
   long: [
     "I'm a full-stack engineer based in Bengaluru, working remote across time zones. Over the last two years I've shipped production web apps for startups and growing companies in India, Japan and Singapore.",
-    "Most recently, at Cadabam's Group, I moved Webflow, WordPress and Lovable sites to Next.js on AWS Amplify, sent every lead into one CRM with source tracking, and built OTP-verified doctor booking. Before that, at IAVerse, I migrated a 1,200+ page WordPress ecosystem to Next.js with zero data loss.",
+    "Most recently, at Cadabam's Group, I moved Webflow, WordPress and Lovable sites to Next.js on AWS Amplify, sent every lead into one CRM with source tracking, and built OTP-verified doctor booking. Before that, at IAVerse, I migrated a 1,600+ page WordPress ecosystem to Next.js with zero data loss.",
     'I also run GetSEODone (getseodone.in), where I handle SEO, AEO and GEO work.',
     "I care about the parts clients feel: pages that load fast, rankings that survive a migration, analytics that answer real questions, and handovers a team can maintain.",
   ],
