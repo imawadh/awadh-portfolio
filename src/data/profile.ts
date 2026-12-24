@@ -80,7 +80,7 @@ export const about = {
     "I'm Awadh, a full-stack engineer in Bengaluru. I take products from database to deploy: Next.js and React on the front, Node.js or NestJS behind, PostgreSQL or MongoDB underneath, shipped on AWS or Vercel.",
   ai: "I also bring applied ML. At Kaika AI I trained the scikit-learn model that generates employee alignment scores, the core of their platform, and I work with LLM integrations.",
   study:
-    "I'm studying for a BS in Data Science & Applications at IIT Madras (CGPA 8.33), and I'm learning Android and iOS, with my first app in development.",
+    "I'm studying for a BS in Data Science & Applications at IIT Madras (CGPA 8.27), and I'm learning Android and iOS, with my first app in development.",
   long: [
     "I'm a full-stack engineer based in Bengaluru, working remote across time zones. Over the last two years I've shipped production web apps for startups and growing companies in India, Japan and Singapore.",
     "Most recently, at Cadabam's Group, I moved Webflow, WordPress and Lovable sites to Next.js on AWS Amplify, sent every lead into one CRM with source tracking, and built OTP-verified doctor booking. Before that, at IAVerse, I migrated a 1,600+ page WordPress ecosystem to Next.js with zero data loss.",
