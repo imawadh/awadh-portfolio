@@ -40,7 +40,7 @@ const h = (type: string, style: Record<string, unknown>, children?: unknown): No
 export const GET: APIRoute = async ({ props }) => {
   const { label, title } = props as { label: string; title: string };
   const [serif, regular, semibold] = await Promise.all([
-    font('@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff'),
+    font('@fontsource/urbanist/files/urbanist-latin-600-normal.woff'),
     font('@fontsource/inter/files/inter-latin-400-normal.woff'),
     font('@fontsource/inter/files/inter-latin-600-normal.woff'),
   ]);
@@ -54,9 +54,9 @@ export const GET: APIRoute = async ({ props }) => {
       flexDirection: 'column',
       justifyContent: 'space-between',
       padding: '72px 80px',
-      backgroundColor: '#0B0D12',
-      backgroundImage: 'radial-gradient(circle at 18% 12%, rgba(124,156,255,0.22), rgba(11,13,18,0) 55%)',
-      color: '#E8EAF0',
+      backgroundColor: '#101226',
+      backgroundImage: 'radial-gradient(circle at 18% 12%, rgba(201,182,142,0.22), rgba(16,18,38,0) 55%)',
+      color: '#F1F1F4',
       fontFamily: 'Inter',
     },
     [
@@ -67,13 +67,13 @@ export const GET: APIRoute = async ({ props }) => {
           {
             display: 'flex',
             padding: '8px 20px',
-            border: '1px solid #252A35',
+            border: '1px solid #2F345A',
             borderRadius: 999,
             fontSize: 22,
             fontWeight: 600,
             letterSpacing: 2,
             textTransform: 'uppercase',
-            color: '#7C9CFF',
+            color: '#C9B68E',
           },
           label,
         ),
@@ -83,9 +83,9 @@ export const GET: APIRoute = async ({ props }) => {
         { display: 'flex', fontFamily: 'Instrument Serif', fontSize: title.length > 34 ? 76 : 96, lineHeight: 1.05, letterSpacing: -1.5, maxWidth: 1000 },
         title,
       ),
-      h('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 26, color: '#9097A6' }, [
+      h('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 26, color: '#A9ACC3' }, [
         h('div', { display: 'flex', alignItems: 'center' }, [
-          h('div', { width: 14, height: 14, borderRadius: 999, backgroundColor: '#5EEAD4', marginRight: 16 }),
+          h('div', { width: 14, height: 14, borderRadius: 999, backgroundColor: '#E6D8B6', marginRight: 16 }),
           h('div', { display: 'flex' }, profile.titleLong),
         ]),
         h('div', { display: 'flex' }, 'awadh.tech'),
