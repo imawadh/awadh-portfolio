@@ -34,7 +34,7 @@ export const services: Service[] = [
     title: 'Booking, CRM and lead systems',
     outcome: 'Bookings, payments and every lead in one place.',
     included: ['OTP booking', 'Payments with Razorpay', 'One CRM for all leads', 'Source tracking'],
-    proof: ['cadabams-group', 'prsnn'],
+    proof: ['cadabams-group'],
   },
   {
     slug: 'mvps',

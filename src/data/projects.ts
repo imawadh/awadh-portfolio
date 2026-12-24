@@ -6,7 +6,7 @@
  * Copy comes from REDESIGN.md and the old src/pages/projects/*.astro case studies.
  * Never add a metric that is not in one of those sources.
  *
- * Confirmed by Awadh on 30 Nov 2026: Prsnn has 100+ users. The old "four cities" and
+ * Confirmed by Awadh on 30 Nov 2026. The old "four cities" and
  * "4.9/5 rating" claims are NOT confirmed, so they are left out.
  */
 
@@ -226,41 +226,6 @@ export const projects: Project[] = [
     caseStudy: '/work/kaika-ai',
   },
   {
-    slug: 'prsnn',
-    category: 'freelance',
-    type: 'freelance',
-    index: '04',
-    name: 'Prsnn',
-    client: 'Prsnn',
-    outcome: 'A companion marketplace with real-time booking and Razorpay payments, used by 100+ people.',
-    tagline: 'Peer-to-peer companion marketplace',
-    role: 'Sole Full Stack Developer',
-    stack: ['Next.js', 'React', 'Express', 'MongoDB', 'Socket.io', 'Razorpay'],
-    live: 'https://www.prsnn.com',
-    homeFeatured: false,
-    hasShots: true,
-    story: {
-      context:
-        'Prsnn is a peer-to-peer companion marketplace. It connects people who want company for an outing, an errand or simply presence with verified companions near them. I built it end to end as the sole developer.',
-      problem:
-        'Companionship is not one need, so a single generic booking flow flattens it. And because the platform puts strangers in contact, trust and safety had to be built in from the first screen.',
-      built: [
-        'Four discovery modes for different companionship needs.',
-        'Verified companion profiles.',
-        'Real-time availability on Socket.io: when a slot is taken it disappears for everyone instantly.',
-        'Secure payments through Razorpay.',
-        'The full companion onboarding flow (sign-up, verification, going live) and user authentication.',
-      ],
-      results: ['Live at prsnn.com with 100+ users.'],
-    },
-    description:
-      'A peer-to-peer companion marketplace with 100+ users. Multi-mode discovery, verified profiles, real-time availability booking, and secure Razorpay payments.',
-    tags: ['Next.js', 'React', 'Express', 'MongoDB', 'Socket.io', 'Razorpay'],
-    status: 'live',
-    featured: true,
-    caseStudy: '/work/prsnn',
-  },
-  {
     slug: 'axiora-learning',
     category: 'freelance',
     type: 'freelance',
@@ -373,7 +338,7 @@ export const projectsByCategory = (c: ProjectCategory) => projects.filter((p) =>
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 
 // ── Legacy exports for the old pages (removed in Phases 3 and 4). ──
-const legacySlugs = ['prescripto', 'cryptofolio', 'axiora-learning', 'evaa', 'srs-classes', 'prsnn'];
+const legacySlugs = ['prescripto', 'cryptofolio', 'axiora-learning', 'evaa', 'srs-classes'];
 /** @deprecated The six projects the old pages show. */
 export const legacyProjects = legacySlugs.map((s) => getProject(s)!);
 /** @deprecated */

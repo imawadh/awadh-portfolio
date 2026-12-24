@@ -84,6 +84,7 @@ export const about = {
   long: [
     "I'm a full-stack engineer based in Bengaluru, working remote across time zones. Over the last two years I've shipped production web apps for startups and growing companies in India, Japan and Singapore.",
     "Most recently, at Cadabam's Group, I moved Webflow, WordPress and Lovable sites to Next.js on AWS Amplify, sent every lead into one CRM with source tracking, and built OTP-verified doctor booking. Before that, at IAVerse, I migrated a 1,200+ page WordPress ecosystem to Next.js with zero data loss.",
+    'I also run GetSEODone (getseodone.in), where I handle SEO, AEO and GEO work.',
     "I care about the parts clients feel: pages that load fast, rankings that survive a migration, analytics that answer real questions, and handovers a team can maintain.",
   ],
 };

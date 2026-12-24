@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 
 /** Old URLs → new ones (REDESIGN.md section 3). Amplify also serves real 301s; see amplify-redirects.json. */
-const oldProjectSlugs = ['prescripto', 'cryptofolio', 'axiora-learning', 'evaa', 'srs-classes', 'prsnn'];
+const oldProjectSlugs = ['prescripto', 'cryptofolio', 'axiora-learning', 'evaa', 'srs-classes'];
 
 // https://astro.build/config
 export default defineConfig({

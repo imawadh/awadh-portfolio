@@ -109,7 +109,6 @@ export const jobs: Job[] = [
 export const freelanceClients: { name: string; country?: string; project: string }[] = [
   { name: 'EVAA Enterprises', country: 'Singapore', project: 'evaa' },
   { name: 'Axiora Learning', project: 'axiora-learning' },
-  { name: 'Prsnn', project: 'prsnn' },
 ];
 
 export interface Education {

@@ -28,7 +28,6 @@ export const shots: Record<string, Shot[]> = {
   cryptofolio: [...desktop('cryptofolio', 2, 'Cryptofolio'), ...phone('cryptofolio', 'Cryptofolio')],
   'axiora-learning': [...desktop('axiora-learning', 4, 'Axiora Learning'), ...phone('axiora-learning', 'Axiora Learning')],
   evaa: [...desktop('evaa', 5, 'EVAA Enterprises'), ...phone('evaa', 'EVAA Enterprises')],
-  prsnn: [...desktop('prsnn', 5, 'Prsnn'), ...phone('prsnn', 'Prsnn')],
 };
 
 export const SIZE = {
