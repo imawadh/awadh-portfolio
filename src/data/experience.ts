@@ -1,7 +1,7 @@
 /**
  * Work history and education, newest first.
  * Source of truth: REDESIGN.md section 2.1 and 2.4.
- * Confirmed by Awadh on 30 Nov 2026: CGPA 8.33, graduation Dec 2027, IAVerse start Feb 2026.
+ * Confirmed by Awadh on 30 Nov 2026: CGPA 8.33, graduation 2028, IAVerse start Feb 2026.
  */
 
 export interface Job {
@@ -126,7 +126,7 @@ export const education: Education[] = [
     degree: 'BS in Data Science & Applications',
     location: 'Chennai, India',
     start: 'Apr 2024',
-    end: 'Dec 2027',
+    end: '2028',
     grade: 'CGPA 8.33',
   },
   {

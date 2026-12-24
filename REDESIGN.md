@@ -60,7 +60,7 @@ Change the role title from "Full Stack AI Developer" to **"Full-Stack Engineer"*
 | GitHub | https://github.com/imawadh |
 | X | https://x.com/im_awadh_ |
 | Instagram | https://www.instagram.com/im_awadh_/ |
-| Education | BS in Data Science & Applications, IIT Madras. CGPA **CONFIRM: 8.33 (LinkedIn) vs 8.27 (current site)**. End date **CONFIRM: Jun 2028 (site) vs Dec 2027**. |
+| Education | BS in Data Science & Applications, IIT Madras. CGPA 8.33. End date 2028. |
 | School | Intermediate, Central Hindu Boys' School (BHU), Varanasi, Apr 2021 to Jun 2023 |
 | Availability | Open to freelance projects and paid full-stack internships (remote or Bengaluru) |
 
@@ -112,7 +112,7 @@ Change the role title from "Full Stack AI Developer" to **"Full-Stack Engineer"*
 - Built and shipped a responsive educational web app (Next.js, React) used by 1,500+ daily active users.
 - Cut page load time about 30% with SSR, asset compression and SEO work. Owned the whole lifecycle solo.
 
-**Freelance clients (show as a "Freelance" group or as projects):** EVAA Enterprises (Singapore), Axiora Learning, Prsnn.
+**Freelance clients (show as a "Freelance" group or as projects):** EVAA Enterprises (Singapore), Axiora Learning.
 
 ### 2.5 Projects / case studies (order matters)
 
@@ -122,10 +122,9 @@ Each case study page uses the same template: **Client and context → Problem �
 2. **Prescripto: hospital prescription management system.** Multi-portal (patient, doctor, admin). Next.js, React, Express, MongoDB, Mongoose, JWT. Live: https://awadh-patient-app.vercel.app · Code: https://github.com/imawadh/Hospital-Prescripto
 3. **EVAA Enterprises (Singapore):** site for an AI research and ventures holding company. Next.js, React, Tailwind, Vercel. Live: https://www.evaa.enterprises
 4. **Kaika AI (Japan):** workforce alignment platform with an ML scoring engine. Next.js, Node, Express, Python, scikit-learn, AWS. (NEW case study)
-5. **Prsnn:** peer-to-peer companion marketplace with real-time booking and Razorpay payments. Next.js, React, Express, MongoDB, Socket.io, Razorpay. Live: https://www.prsnn.com
-6. **Axiora Learning:** site and backend for an academic coaching institute. TypeScript frontend and backend (repos: axiora-learning-frontend, axiora-learning-backend).
-7. **SRS Classes:** educational web app, 1,500+ daily users.
-8. **Cryptofolio:** crypto portfolio tracker. Next.js 14, Express, MongoDB, JWT, CoinGecko API. Live: https://crytofolio.vercel.app · Code: https://github.com/imawadh/crytofolio
+5. **Axiora Learning:** site and backend for an academic coaching institute. TypeScript frontend and backend (repos: axiora-learning-frontend, axiora-learning-backend).
+6. **SRS Classes:** educational web app, 1,500+ daily users.
+7. **Cryptofolio:** crypto portfolio tracker. Next.js 14, Express, MongoDB, JWT, CoinGecko API. Live: https://crytofolio.vercel.app · Code: https://github.com/imawadh/crytofolio
 
 Homepage shows the top 4 as large cards. The rest live on `/work`.
 

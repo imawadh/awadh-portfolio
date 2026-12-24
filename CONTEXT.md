@@ -129,7 +129,6 @@ Intermediate (Higher Secondary Education)
 ### Freelance Client Projects
 | Project | Type | Link |
 |---|---|---|
-| Prsnn. | Freelance Project | Prsnn.com |
 | EVAA Enterprises | Freelance Project | evaa.enterprises |
 | Axiora Learning | Freelance Project | axioralearning.com |
 
