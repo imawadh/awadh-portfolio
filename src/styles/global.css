@@ -1,5 +1,5 @@
 /* ============================================================
-   awadh.tech — "Engineering notebook, premium finish"
+   awadh.tech — "Navy and gold"
    Tokens and rules: REDESIGN.md section 4.
    ============================================================ */
 
@@ -9,25 +9,25 @@
 
 /* ── TOKENS ── */
 :root {
-  --bg: #0b0d12;
-  --surface: #12151c;
-  --surface-2: #1a1e27;
-  --border: #252a35;
-  --text: #e8eaf0;
-  --muted: #9097a6;
-  --accent: #7c9cff;
-  --accent-2: #5eead4;
+  --bg: #101226;
+  --surface: #181b34;
+  --surface-2: #222646;
+  --border: #2f345a;
+  --text: #f1f1f4;
+  --muted: #a9acc3;
+  --accent: #c9b68e;
+  --accent-2: #e6d8b6;
   --warn: #f5b454;
-  --on-accent: #0b0d12;
-  --hero-glow: rgba(124, 156, 255, 0.14);
-  --dot: rgba(232, 234, 240, 0.07);
+  --on-accent: #181b34;
+  --hero-glow: rgba(201, 182, 142, 0.14);
+  --dot: rgba(241, 241, 244, 0.07);
   --shadow-hover: 0 12px 32px -16px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
 
 :root {
-  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Urbanist Variable', Urbanist, system-ui, sans-serif;
+  --font-sans: 'Urbanist Variable', Urbanist, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --step-h1: clamp(2.25rem, 4.6vw, 3.5rem);
@@ -93,7 +93,7 @@ body {
 h1,
 h2 {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 600;
   text-wrap: balance;
 }
 h1 {

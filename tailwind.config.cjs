@@ -20,8 +20,8 @@ module.exports = {
         mono: ['var(--font-mono)'],
       },
       borderRadius: {
-        card: '14px',
-        btn: '10px',
+        card: '20px',
+        btn: '999px',
       },
       maxWidth: {
         measure: '68ch',
